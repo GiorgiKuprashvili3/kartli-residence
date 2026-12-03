@@ -1,0 +1,80 @@
+/* Kartli Residence — premium dark: near-black, warm gold, status green / amber / grey */
+:root {
+  color-scheme: dark;
+  --bg: #0e0d0b; --s1: #16140f; --s2: #1e1b15; --s0: #121109; --ln: #2e2a21;
+  --ink: #efe9dc; --mu: #a69e8c; --gd: #c9a45c; --gd2: #e3c587;
+  --available: #3fae6a; --reserved: #e0b23a; --sold: #6b6760; --err: #e06a5a;
+  --hf: 'Cormorant Garamond', 'Noto Serif Georgian', Georgia, serif;
+  --bf: 'Manrope', 'Noto Sans Georgian', system-ui, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--bf); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--hf); font-weight: 600; line-height: 1.05; margin: 0 0 .4em; text-wrap: balance; }
+h1 { font-size: clamp(36px, 5.5vw, 58px); }
+h2 { font-size: clamp(32px, 4.5vw, 48px); }
+h3 { font-size: 24px; }
+a { color: var(--gd2); }
+.band { padding: clamp(28px, 4vw, 64px) max(5vw, 16px); }
+.band.alt { background: var(--s0); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+.mu { color: var(--mu); } .sm { font-size: 13px; } .nw { white-space: nowrap; }
+.err { color: var(--err); }
+
+button, input, select, textarea { font: inherit; color: var(--ink); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px;
+  border-radius: 999px; border: 1px solid var(--gd); background: var(--gd); color: #17130a; font-weight: 700;
+  cursor: pointer; text-decoration: none;
+}
+.btn.gh { background: transparent; color: var(--gd2); }
+.btn:disabled, .btn.off { opacity: .35; pointer-events: none; }
+:focus-visible { outline: 2px solid var(--gd2); outline-offset: 2px; }
+input, select, textarea {
+  min-height: 44px; font-size: 16px; background: var(--s2); border: 1px solid var(--ln); border-radius: 10px;
+  padding: 8px 12px; width: 100%; margin-top: 4px;
+}
+input[type=range] { padding: 0; border: 0; background: none; accent-color: var(--gd); }
+input[type=file] { padding: 8px; }
+input.ng-invalid.ng-touched, textarea.ng-invalid.ng-touched { border-color: var(--err); }
+label { display: block; font-size: 13px; color: var(--mu); margin-bottom: 12px; }
+
+.st { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; }
+.st::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.st.available { --c: var(--available); } .st.reserved { --c: var(--reserved); } .st.sold { --c: var(--sold); }
+.leg { display: flex; gap: 16px; flex-wrap: wrap; margin: 12px 0; }
+
+.chip {
+  flex: none; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--ln); background: var(--s1);
+  cursor: pointer; color: var(--mu); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; text-decoration: none;
+}
+.chip[aria-pressed=true], .chip.active { border-color: var(--gd); color: var(--ink); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+
+.pn { background: var(--s1); border: 1px solid var(--ln); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+.big { font-family: var(--hf); font-size: clamp(36px, 5vw, 48px); color: var(--gd2); line-height: 1; margin: 8px 0; }
+.scroll { overflow-x: auto; }
+
+.cds { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 8px; border-bottom: 1px solid var(--ln); text-align: left; vertical-align: middle; }
+th { color: var(--mu); font-weight: 500; }
+.n { text-align: right; }
+td select, td input { min-height: 40px; margin: 0; padding: 4px 8px; }
+
+@media (max-width: 600px) {
+  table { font-size: 13px; }
+  .stack thead { display: none; }
+  .stack tr { display: grid; padding-block: 10px; }
+  .stack td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 8em; text-align: start; }
+  .stack td::before { content: attr(data-l); float: inline-start; width: 7.5em; margin-inline-start: -8em; color: var(--mu); }
+  .stack td:empty { display: none; }
+  .g2 { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
