@@ -1,5 +1,5 @@
-/** Production: the API is served from the same domain (/api, /uploads). */
+/** Production: frontend on GitHub Pages, API on Render (see render.yaml). */
 export const environment = {
   production: true,
-  apiUrl: '',
+  apiUrl: 'https://kartli-residence-api.onrender.com',
 };

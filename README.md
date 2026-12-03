@@ -124,6 +124,19 @@ If you use Draco, add the decoder to the viewer: `DRACOLoader` from
 
 ## Deploy
 
+### GitHub Pages + Render (current setup)
+
+- **Frontend** → GitHub Pages, built by `.github/workflows/pages.yml` on every push to `main`.
+- **Backend + PostgreSQL** → Render, described in `render.yaml`.
+  Render dashboard → **New → Blueprint** → choose this repo → **Apply**.
+  The admin password is generated: Render → `kartli-residence-api` → Environment → `ADMIN_PASSWORD`.
+- The frontend calls `apiUrl` from `frontend/src/environments/environment.ts`. If Render gives the
+  service a different URL, change it there and push.
+- Free-tier limits: the API sleeps after 15 min idle (first request ~1 min), the free database
+  expires after 30 days, and uploaded files are lost on each redeploy.
+
+### Own server
+
 ```bash
 cd frontend && npm run build          # → frontend/dist/kartli/browser
 cd backend && npm run build && NODE_ENV=production node dist/main
