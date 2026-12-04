@@ -1,5 +1,9 @@
 # Kartli Residence — apartment sales website
 
+**🔗 Live site: https://giorgikuprashvili3.github.io/kartli-residence/**
+
+> The API runs on Render's free tier and sleeps when idle, so the first load can take about a minute.
+
 Website for a 16-floor residential building: visitors pick a floor on the building, see which
 apartments are available / reserved / sold, open each apartment's floor plan, 3D tour and
 window view, calculate an installment plan, add a parking spot and send a request.
