@@ -129,7 +129,8 @@ If you use Draco, add the decoder to the viewer: `DRACOLoader` from
 - **Frontend** → GitHub Pages, built by `.github/workflows/pages.yml` on every push to `main`.
 - **Backend + PostgreSQL** → Render, described in `render.yaml`.
   Render dashboard → **New → Blueprint** → choose this repo → **Apply**.
-  The admin password is generated: Render → `kartli-residence-api` → Environment → `ADMIN_PASSWORD`.
+  Admin password: Render → `kartli-residence-api` → Environment → `ADMIN_PASSWORD`. Change it there and
+  save; on the next start the seed resets the admin password to that value.
 - The frontend calls `apiUrl` from `frontend/src/environments/environment.ts`. If Render gives the
   service a different URL, change it there and push.
 - Free-tier limits: the API sleeps after 15 min idle (first request ~1 min), the free database

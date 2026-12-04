@@ -38,6 +38,7 @@ async function main() {
 
   if (!reset && (await ds.getRepository(Unit).count()) > 0) {
     console.log('Database already has units. Use `npm run seed:reset` to start over.');
+    await syncUsers(ds);
     await ds.destroy();
     return;
   }
@@ -86,18 +87,33 @@ async function main() {
     month, floorsBuilt, percent, titleKa, titleEn, photoUrl: null,
   })));
 
-  const users = ds.getRepository(User);
-  const addUser = async (email: string | undefined, password: string | undefined, name: string, role: Role) => {
-    if (!email || !password) return;
-    if (await users.findOneBy({ email: email.toLowerCase() })) return;
-    await users.save({ email: email.toLowerCase(), name, role, passwordHash: await bcrypt.hash(password, 10) });
-    console.log(`Created ${role} user ${email}`);
-  };
-  await addUser(process.env.ADMIN_EMAIL, process.env.ADMIN_PASSWORD, process.env.ADMIN_NAME ?? 'Admin', Role.Admin);
-  await addUser(process.env.SALES_USER_EMAIL, process.env.SALES_USER_PASSWORD, 'Sales', Role.Sales);
+  await syncUsers(ds);
 
   console.log(`Seeded ${layouts.length} layouts, ${units.length} units, ${PARKING.length} parking spots, ${PROGRESS.length} progress entries.`);
   await ds.destroy();
+}
+
+/**
+ * Creates the admin/sales users from .env, and on every run resets their password
+ * to the one in .env if it differs, so the env var stays the source of truth.
+ */
+async function syncUsers(ds: DataSource) {
+  const users = ds.getRepository(User);
+  const upsert = async (email: string | undefined, password: string | undefined, name: string, role: Role) => {
+    if (!email || !password) return;
+    const existing = await users
+      .createQueryBuilder('u').addSelect('u.passwordHash')
+      .where('LOWER(u.email) = LOWER(:email)', { email }).getOne();
+    if (!existing) {
+      await users.save({ email: email.toLowerCase(), name, role, passwordHash: await bcrypt.hash(password, 10) });
+      console.log(`Created ${role} user ${email}`);
+    } else if (!(await bcrypt.compare(password, existing.passwordHash))) {
+      await users.update(existing.id, { passwordHash: await bcrypt.hash(password, 10) });
+      console.log(`Updated password of ${email} from .env`);
+    }
+  };
+  await upsert(process.env.ADMIN_EMAIL, process.env.ADMIN_PASSWORD, process.env.ADMIN_NAME ?? 'Admin', Role.Admin);
+  await upsert(process.env.SALES_USER_EMAIL, process.env.SALES_USER_PASSWORD, 'Sales', Role.Sales);
 }
 
 main().catch((e) => {
