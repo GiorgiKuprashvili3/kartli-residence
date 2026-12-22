@@ -17,38 +17,31 @@ import { LeadFormComponent } from '../shared/lead-form.component';
     <section class="band">
       <div class="wrap">
         @if (unit(); as u) {
-          <div class="row head">
-            <a class="btn gh" [routerLink]="['/floor', u.floor]">← {{ 'floor' | t }} {{ u.floor }}</a>
-            <h1 class="t">№ {{ u.code }}</h1>
-          </div>
+          <a [routerLink]="['/floor', u.floor]">{{ 'floor' | t }} {{ u.floor }}</a>
+          <div class="hd"><h1>№ {{ u.code }}, {{ type() | t }}</h1><span class="st {{ u.status }}">{{ u.status | t }}</span></div>
           <div class="uv">
             <div>
-              <section class="pn"><h3>{{ 'plan2d' | t }}</h3><app-plan2d [layout]="u.layout" /></section>
+              <section class="pn"><app-plan2d [layout]="u.layout" /></section>
               <section class="pn"><app-viewer3d [layout]="u.layout" /></section>
               <section class="pn"><h3>{{ 'viewT' | t }}</h3><app-window-view [unit]="u" /></section>
             </div>
-            <aside class="side">
-              <div class="pn">
-                <div class="row"><span class="mu">{{ type() | t }}</span><span class="st {{ u.status }}">{{ u.status | t }}</span></div>
-                <div class="big">{{ u.price | money }}</div>
-                <dl>
-                  <dt>{{ 'floor' | t }}</dt><dd>{{ u.floor }}</dd>
-                  <dt>{{ 'area' | t }}</dt><dd>{{ u.area }} m²</dd>
-                  @if (u.balcony) { <dt>{{ 'bal' | t }}</dt><dd>{{ u.balcony }} m²</dd> }
-                  <dt>{{ 'ppm' | t }}</dt><dd>{{ u.price / u.area | money }}</dd>
-                  <dt>{{ 'fSide' | t }}</dt><dd>{{ (u.side === 'S' ? 'south' : 'north') | t }}</dd>
-                </dl>
-              </div>
-              <div class="pn"><app-payment-calc [price]="u.price" [(parkingCode)]="parking" /></div>
-              <div class="pn">
-                <h3>{{ 'req' | t }}</h3>
-                @if (u.status === 'sold') { <p class="mu sm">{{ 'unavail' | t }}</p> }
-                <app-lead-form [unitCode]="u.code" [(parkingCode)]="parking" />
-              </div>
+            <aside>
+              <div class="big">{{ u.price | money }}</div>
+              <dl>
+                <div><dt>{{ 'ppm' | t }}</dt><dd>{{ u.price / u.area | money }}</dd></div>
+                <div><dt>{{ 'area' | t }}</dt><dd>{{ u.area }} m²</dd></div>
+                @if (u.balcony) { <div><dt>{{ 'bal' | t }}</dt><dd>{{ u.balcony }} m²</dd></div> }
+                <div><dt>{{ 'floor' | t }}</dt><dd>{{ u.floor }}</dd></div>
+                <div><dt>{{ 'fSide' | t }}</dt><dd>{{ (u.side === 'S' ? 'south' : 'north') | t }}</dd></div>
+              </dl>
+              <app-payment-calc class="pn calc" [price]="u.price" [(parkingCode)]="parking" />
+              <h3>{{ 'req' | t }}</h3>
+              @if (u.status === 'sold') { <p>{{ 'unavail' | t }}</p> }
+              <app-lead-form [unitCode]="u.code" [(parkingCode)]="parking" />
             </aside>
           </div>
         } @else if (store.state() === 'ready') {
-          <p>{{ 'notFound' | t }}</p><a class="btn gh" routerLink="/">← {{ 'back' | t }}</a>
+          <p>{{ 'notFound' | t }}</p><a class="btn gh" routerLink="/">{{ 'back' | t }}</a>
         } @else if (store.state() === 'error') {
           <p class="err">{{ 'loadErr' | t }}</p>
         } @else {
@@ -58,11 +51,13 @@ import { LeadFormComponent } from '../shared/lead-form.component';
     </section>
   `,
   styles: `
-    .head { justify-content: flex-start; margin-bottom: 16px; } .t { margin: 0; font-size: clamp(30px, 4vw, 44px); }
-    .uv { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; }
-    .side { align-self: start; position: sticky; top: 72px; }
-    dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 12px 0; } dt { color: var(--mu); } dd { margin: 0; text-align: right; }
-    @media (max-width: 900px) { .uv { grid-template-columns: 1fr; } .side { position: static; } }
+    .band { padding-top: 28px; }
+    .hd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; margin: 8px 0 28px; } h1 { margin: 0; font-size: clamp(32px, 4.4vw, 52px); }
+    .uv { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px clamp(24px, 5vw, 72px); }
+    dl { margin: 0 0 40px; border-top: 1px solid var(--ink); }
+    dl div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--ln); } dd { margin: 0; text-align: right; }
+    .calc { display: block; }
+    @media (max-width: 900px) { .uv { grid-template-columns: 1fr; } }
   `,
 })
 export class UnitComponent {

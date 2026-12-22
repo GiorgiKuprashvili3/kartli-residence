@@ -34,10 +34,10 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
     <div class="v3" #host>
       @if (mode() === 'walk') {
         <div class="wk">
-          <span></span><button type="button" aria-label="Forward" (pointerdown)="hold('f', true, $event)" (pointerup)="hold('f', false)" (pointerleave)="hold('f', false)">↑</button><span></span>
-          <button type="button" aria-label="Turn left" (pointerdown)="hold('l', true, $event)" (pointerup)="hold('l', false)" (pointerleave)="hold('l', false)">←</button>
-          <button type="button" aria-label="Back" (pointerdown)="hold('b', true, $event)" (pointerup)="hold('b', false)" (pointerleave)="hold('b', false)">↓</button>
-          <button type="button" aria-label="Turn right" (pointerdown)="hold('r', true, $event)" (pointerup)="hold('r', false)" (pointerleave)="hold('r', false)">→</button>
+          <span></span><button type="button" aria-label="Forward" (pointerdown)="hold('f', true, $event)" (pointerup)="hold('f', false)" (pointerleave)="hold('f', false)"><svg viewBox="0 0 24 24"><path d="M4 15 L12 7 L20 15" /></svg></button><span></span>
+          <button type="button" aria-label="Turn left" (pointerdown)="hold('l', true, $event)" (pointerup)="hold('l', false)" (pointerleave)="hold('l', false)"><svg viewBox="0 0 24 24"><path d="M15 4 L7 12 L15 20" /></svg></button>
+          <button type="button" aria-label="Back" (pointerdown)="hold('b', true, $event)" (pointerup)="hold('b', false)" (pointerleave)="hold('b', false)"><svg viewBox="0 0 24 24"><path d="M4 9 L12 17 L20 9" /></svg></button>
+          <button type="button" aria-label="Turn right" (pointerdown)="hold('r', true, $event)" (pointerup)="hold('r', false)" (pointerleave)="hold('r', false)"><svg viewBox="0 0 24 24"><path d="M9 4 L17 12 L9 20" /></svg></button>
         </div>
       }
       @if (failed()) { <p class="msg mu sm">{{ 'no3d' | t }}</p> }
@@ -46,14 +46,15 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
     @if (modelErr()) { <p class="sm err">{{ 'modelErr' | t }}</p> }
   `,
   styles: `
-    .v3 { position: relative; height: clamp(300px, 55vh, 480px); border-radius: 12px; overflow: hidden; background: #1a1814; margin-top: 10px; }
+    .v3 { position: relative; height: clamp(300px, 55vh, 480px); overflow: hidden; background: var(--sky); margin-top: 12px; }
     .v3 ::ng-deep canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; touch-action: none; display: block; cursor: grab; }
-    .wk { position: absolute; right: 10px; bottom: 10px; z-index: 2; display: grid; grid-template-columns: repeat(3, 48px); gap: 4px; }
-    .wk button { height: 48px; border-radius: 10px; border: 1px solid var(--ln); background: rgba(23, 21, 16, .85); font-size: 20px; touch-action: none; cursor: pointer; }
+    .wk { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: grid; grid-template-columns: repeat(3, 48px); gap: 3px; }
+    .wk button { height: 48px; padding: 13px; border-radius: 3px; border: 0; background: #fff; touch-action: none; cursor: pointer; }
+    .wk svg { display: block; width: 100%; height: 100%; } .wk path { fill: none; stroke: var(--ink); stroke-width: 2.5; }
     .msg { position: absolute; inset: auto 0 0 0; padding: 16px; margin: 0; }
-    .seg { display: inline-flex; border: 1px solid var(--ln); border-radius: 999px; padding: 3px; }
-    .seg button { border: 0; background: none; min-height: 38px; padding: 0 14px; border-radius: 999px; cursor: pointer; color: var(--mu); }
-    .seg button[aria-pressed=true] { background: var(--gd); color: #17130a; font-weight: 700; }
+    .seg { display: flex; gap: 20px; }
+    .seg button { border: 0; border-bottom: 3px solid transparent; background: none; min-height: 44px; padding: 0; cursor: pointer; color: var(--mu); }
+    .seg button[aria-pressed=true] { border-color: var(--wine); color: var(--ink); font-weight: 500; }
   `,
 })
 export class Viewer3dComponent implements OnDestroy {
@@ -105,8 +106,8 @@ export class Viewer3dComponent implements OnDestroy {
     el.prepend(rd.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x1a1814);
-    scene.add(new THREE.HemisphereLight(0xfff3df, 0x2a2620, 2.2));
+    scene.background = new THREE.Color(0xcfe3ea);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xb9b2a6, 2.2));
     const sun = new THREE.DirectionalLight(0xfff0dd, 1.6);
     sun.position.set(6, 12, -9);
     scene.add(sun);
@@ -120,24 +121,24 @@ export class Viewer3dComponent implements OnDestroy {
     const mats = new Map<number, THREE.MeshStandardMaterial>();
     const M = (c: number) => mats.get(c) ?? mats.set(c, new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 })).get(c)!;
     const glass = new THREE.MeshStandardMaterial({ color: 0xa9cfe0, transparent: true, opacity: 0.3, roughness: 0.1 });
-    const wallM = M(0xf1ede4), extM = M(0xddd5c6);
+    const wallM = M(0xf1ede4), extM = M(0xe9cf94);
     const box = (w: number, h: number, d: number, x: number, y: number, z: number, m: THREE.Material) => {
       const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
       b.position.set(x, y, z);
       proc.add(b);
     };
     const R = rooms(L);
-    box(W + 0.6, 0.3, D + 0.6, 0, -0.18, 0, M(0x2b2823));
+    box(W + 0.6, 0.3, D + 0.6, 0, -0.18, 0, M(0xc8cccb));
     for (const r of R) {
       const x0 = ox + r.x, z0 = oz + r.y, cx = x0 + r.w / 2, cz = z0 + r.d / 2, zb = z0 + r.d;
-      const white = M(0xece7dd), dark = M(0x3b3630), gold = M(0xc9a45c);
+      const white = M(0xece7dd), dark = M(0x3b3630), wood = M(0xb9834a);
       box(r.w, 0.04, r.d, cx, 0, cz, M(FLOOR_COLOR[r.k]));
       if (r.k === 'bed') {
         box(1.6, 0.45, 2, cx, 0.25, zb - 1.15, white); box(1.7, 1, 0.08, cx, 0.5, zb - 0.12, dark); box(1.4, 0.12, 0.4, cx, 0.52, zb - 0.45, M(0xffffff));
       } else if (r.k === 'liv') {
         const w = Math.min(2.4, r.w - 1);
         box(w, 0.42, 0.9, cx, 0.25, zb - 0.65, dark); box(w, 0.5, 0.2, cx, 0.55, zb - 0.22, dark);
-        box(1, 0.35, 0.6, cx, 0.2, cz, gold); box(Math.min(2.6, r.w - 0.8), 0.01, 1.8, cx, 0.03, cz - 0.2, M(0x6e5a44));
+        box(1, 0.35, 0.6, cx, 0.2, cz, wood); box(Math.min(2.6, r.w - 0.8), 0.01, 1.8, cx, 0.03, cz - 0.2, M(0x7a1f35));
       } else if (r.k === 'kit') {
         const w = Math.min(r.w - 0.3, 3.2);
         box(w, 0.9, 0.6, cx, 0.45, zb - 0.38, white); box(w, 0.04, 0.62, cx, 0.92, zb - 0.38, dark);
@@ -146,7 +147,7 @@ export class Viewer3dComponent implements OnDestroy {
       } else if (r.k === 'wc') {
         box(0.4, 0.42, 0.6, cx, 0.21, zb - 0.4, white);
       } else if (r.k === 'shop') {
-        for (let i = 1; i <= 3; i++) box(1.6, 0.9, 0.8, x0 + (r.w * i) / 4, 0.45, cz, gold);
+        for (let i = 1; i <= 3; i++) box(1.6, 0.9, 0.8, x0 + (r.w * i) / 4, 0.45, cz, wood);
       } else if (r.k === 'store') {
         box(r.w - 0.4, 1.8, 0.5, cx, 0.9, zb - 0.38, dark);
       }

@@ -44,7 +44,7 @@ Admin panel: http://localhost:4200/admin, log in with `ADMIN_EMAIL` / `ADMIN_PAS
 ## Features
 
 **Public site**
-- Building at dusk: each window is an apartment coloured by status; hover a floor for counts, click to open it
+- Street elevation of the building: each window is an apartment coloured by status; hover a floor for counts, click to open it
 - Floor page: plan of the floor with every unit, prices, links to units, previous/next floor
 - Apartment page: 2D plan with room areas, 3D tour (dollhouse + first-person walk), view from the window,
   price per m², installment calculator, parking add-on, request form

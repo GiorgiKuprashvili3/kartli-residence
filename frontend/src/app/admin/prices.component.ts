@@ -18,7 +18,7 @@ import { StoreService } from '../core/store.service';
       <label class="check"><input type="checkbox" formControlName="includeCommercial" /> {{ 'inclCom' | t }}</label>
       <p class="sm mu">{{ 'bulkHelp' | t }}</p>
       <button class="btn" type="submit" [disabled]="form.invalid || busy()">{{ 'applyB' | t }}</button>
-      @if (result() !== null) { <p class="sm" style="color: var(--gd2)">{{ 'applied' | t }} {{ result() }}</p> }
+      @if (result() !== null) { <p class="sm">{{ 'applied' | t }} {{ result() }}</p> }
       @if (error()) { <p class="sm err">{{ 'saveErr' | t }}</p> }
     </form>
   `,

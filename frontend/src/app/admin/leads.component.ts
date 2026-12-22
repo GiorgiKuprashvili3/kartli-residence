@@ -29,7 +29,7 @@ import { MoneyPipe, TPipe } from '../core/pipes';
               <td [attr.data-l]="'name' | t">{{ l.name }}</td>
               <td class="nw" [attr.data-l]="'phone' | t"><a [href]="'tel:' + l.phone">{{ l.phone }}</a></td>
               <td [attr.data-l]="'emailL' | t">{{ l.email }}</td>
-              <td [attr.data-l]="'unit' | t">@if (l.unit) { № {{ l.unit.code }} · {{ l.unit.price | money }} }</td>
+              <td [attr.data-l]="'unit' | t">@if (l.unit) { № {{ l.unit.code }}, {{ l.unit.price | money }} }</td>
               <td [attr.data-l]="'nPark' | t">{{ l.parking?.code }}</td>
               <td [attr.data-l]="'msg' | t">{{ l.message }}</td>
               <td [attr.data-l]="'fStatus' | t">

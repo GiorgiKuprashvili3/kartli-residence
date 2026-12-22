@@ -22,7 +22,7 @@ import { StoreService } from '../core/store.service';
         <select (change)="parkingCode.set($any($event.target).value)">
           <option value="" [selected]="!parkingCode()">{{ 'noPark' | t }}</option>
           @for (p of spots(); track p.code) {
-            <option [value]="p.code" [selected]="p.code === parkingCode()">{{ p.code }} · {{ p.type | t }} · {{ p.price | money }}</option>
+            <option [value]="p.code" [selected]="p.code === parkingCode()">{{ p.code }}, {{ p.type | t }}, {{ p.price | money }}</option>
           }
         </select>
       </label>
@@ -35,10 +35,10 @@ import { StoreService } from '../core/store.service';
     </div>
   `,
   styles: `
-    .res { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; border-top: 1px solid var(--ln); padding-top: 12px; }
-    .res span { display: block; font-size: 13px; color: var(--mu); }
-    .res b { white-space: nowrap; }
-    .mo b { font-family: var(--hf); font-size: 28px; color: var(--gd2); }
+    .res { border-top: 1px solid var(--ink); font-variant-numeric: tabular-nums; }
+    .res div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--ln); }
+    .res b { white-space: nowrap; font-weight: 500; }
+    .mo span { font-weight: 500; } .mo b { font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
   `,
 })
 export class PaymentCalcComponent {

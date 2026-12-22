@@ -20,7 +20,7 @@ import { fileUrl } from '../core/util';
         <tbody>
           @for (l of layouts(); track l.code) {
             <tr>
-              <td><b>{{ l.code }}</b></td><td>{{ l.kind }} · {{ l.bedrooms }}</td><td class="n">{{ l.width * (l.depthTop + l.depthBottom) }}</td>
+              <td><b>{{ l.code }}</b></td><td>{{ l.kind }}, {{ l.bedrooms }}</td><td class="n">{{ l.width * (l.depthTop + l.depthBottom) }}</td>
               <td>@if (l.modelUrl) { <a [href]="url(l.modelUrl)" target="_blank" rel="noopener">.glb</a> } @else { <span class="mu">{{ 'noModel' | t }}</span> }</td>
               <td class="nw">
                 <label class="btn gh file">{{ (busy() === l.code ? 'uploading' : 'uploadGlb') | t }}
@@ -38,7 +38,7 @@ import { fileUrl } from '../core/util';
     <div class="g2 box">
       <label>{{ 'unit' | t }}
         <select (change)="unitCode.set($any($event.target).value)">
-          @for (u of units(); track u.code) { <option [value]="u.code" [selected]="u.code === unitCode()">№ {{ u.code }} · {{ (u.side === 'S' ? 'south' : 'north') | t }}</option> }
+          @for (u of units(); track u.code) { <option [value]="u.code" [selected]="u.code === unitCode()">№ {{ u.code }}, {{ (u.side === 'S' ? 'south' : 'north') | t }}</option> }
         </select>
       </label>
       <label>{{ 'uploadPhoto' | t }}<input type="file" accept="image/jpeg,image/png,image/webp" (change)="uploadView($event)" /></label>
@@ -52,7 +52,7 @@ import { fileUrl } from '../core/util';
   `,
   styles: `
     .file { position: relative; overflow: hidden; } .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-    .box { max-width: 640px; } .prev { display: block; max-width: 480px; width: 100%; border-radius: 10px; margin-bottom: 10px; }
+    .box { max-width: 640px; } .prev { display: block; max-width: 480px; width: 100%; margin-bottom: 10px; }
   `,
 })
 export class AdminMediaComponent {

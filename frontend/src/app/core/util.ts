@@ -3,7 +3,9 @@ import { Layout, Room, Status, Unit } from './models';
 
 export const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
 
-export const STATUS_COLOR: Record<Status, string> = { available: '#3fae6a', reserved: '#e0b23a', sold: '#6b6760' };
+export const STATUS_COLOR: Record<Status, string> = { available: '#2c7a4b', reserved: '#e0901f', sold: '#a5a19c' };
+/** Light versions for areas that carry text (floor plan). */
+export const STATUS_TINT: Record<Status, string> = { available: '#d3e8d8', reserved: '#fae0b5', sold: '#e6e4e2' };
 export const STATUSES: Status[] = ['available', 'reserved', 'sold'];
 
 /** Rooms of a layout as rectangles: top row along the facade, bottom row along the corridor. */
