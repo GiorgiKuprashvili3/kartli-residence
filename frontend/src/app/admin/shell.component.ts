@@ -12,7 +12,7 @@ import { TPipe } from '../core/pipes';
       <div class="wrap">
         <div class="row top">
           <h2>{{ 'admT' | t }}</h2>
-          <div class="row"><span class="mu sm">{{ auth.user()?.name }} · {{ auth.user()?.role }}</span>
+          <div class="row"><span class="mu sm">{{ auth.user()?.name }} ({{ auth.user()?.role }})</span>
             <button class="btn gh" type="button" (click)="auth.logout()">{{ 'logout' | t }}</button></div>
         </div>
         <nav class="tabs">
@@ -24,7 +24,7 @@ import { TPipe } from '../core/pipes';
       </div>
     </section>
   `,
-  styles: `.top h2 { margin: 0; } .tabs { display: flex; gap: 6px; overflow-x: auto; margin: 16px 0 20px; }`,
+  styles: `.top h2 { margin: 0; } .tabs { display: flex; overflow-x: auto; margin: 16px 0 28px; border-bottom: 1px solid var(--ln); }`,
 })
 export class AdminShellComponent {
   readonly auth = inject(AuthService);

@@ -4,11 +4,14 @@ import { MoneyPipe, TPipe } from '../../core/pipes';
 import { StoreService } from '../../core/store.service';
 import { STATUS_COLOR } from '../../core/util';
 
+/** Sold spots have a car parked in them. */
+const PAINT = ['#7d8b94', '#f2f1ee', '#8c4a46', '#5b6b7d', '#a9b0b1', '#e3dfd5', '#4d5359'];
+
 /** Level −1: 20 spots top row, 20 bottom row, 8 wide spots in the middle. */
 const pos = (p: ParkingSpot): [number, number, number, number] =>
   p.number <= 20 ? [60 + (p.number - 1) * 44, 22, 40, 92]
   : p.number <= 40 ? [60 + (p.number - 21) * 44, 324, 40, 92]
-  : [205 + (p.number - 41) * 80, 188, 72, 62];
+  : [208 + (p.number - 41) * 80, 188, 74, 62];
 
 @Component({
   selector: 'app-parking-map',
@@ -16,49 +19,67 @@ const pos = (p: ParkingSpot): [number, number, number, number] =>
   imports: [TPipe, MoneyPipe],
   template: `
     <h2>{{ 'parkT' | t }}</h2>
-    <p class="mu">{{ 'parkP' | t }}</p>
+    <p>{{ 'parkP' | t }}</p>
     <div class="pk">
-      <div class="scroll pn map">
-        <svg viewBox="0 0 1000 430" [attr.aria-label]="'parkT' | t">
-          <rect width="1000" height="430" rx="14" fill="#15130f" />
-          <rect x="20" y="118" width="960" height="64" fill="#1c1a14" /><rect x="20" y="256" width="960" height="64" fill="#1c1a14" />
-          <line x1="40" y1="150" x2="960" y2="150" stroke="#3a3428" stroke-dasharray="14 12" stroke-width="2" />
-          <line x1="40" y1="288" x2="960" y2="288" stroke="#3a3428" stroke-dasharray="14 12" stroke-width="2" />
-          <rect x="40" y="188" width="150" height="62" rx="8" fill="#232019" stroke="#3a3428" />
-          <text x="115" y="224" text-anchor="middle" font-size="15" fill="#a69e8c">{{ 'lift' | t }}</text>
-          <rect x="850" y="188" width="130" height="62" rx="8" fill="#232019" stroke="#3a3428" />
-          <text x="915" y="224" text-anchor="middle" font-size="15" fill="#a69e8c">{{ 'ramp' | t }} ↗</text>
+      <div class="scroll">
+        <svg viewBox="0 0 1000 438" role="group" [attr.aria-label]="'parkT' | t">
+          <defs>
+            <pattern id="rsv" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#f6cf8e" /><rect width="3.5" height="9" fill="#e0901f" /></pattern>
+          </defs>
+          <rect width="1000" height="438" fill="#c8cccb" />
+          <path d="M40 152 H960 M40 290 H960" stroke="#fff" stroke-dasharray="26 20" stroke-width="3" />
+          <rect x="40" y="188" width="150" height="62" fill="#fff" stroke="#241f2b" stroke-width="3" />
+          <text x="115" y="225" text-anchor="middle" font-size="16">{{ 'lift' | t }}</text>
+          <path d="M860 188 H1000 M860 250 H1000" stroke="#241f2b" stroke-width="3" />
+          <path d="M874 210 l10 9 -10 9 M968 210 l10 9 -10 9" fill="none" stroke="#fff" stroke-width="4" />
+          <text x="926" y="225" text-anchor="middle" font-size="16">{{ 'ramp' | t }}</text>
           @for (s of shapes(); track s.p.code) {
-            <g class="spot" tabindex="0" role="button" [attr.aria-label]="s.p.code" (click)="selected.set(s.p.code)" (keydown.enter)="selected.set(s.p.code)">
-              <rect [attr.x]="s.x" [attr.y]="s.y" [attr.width]="s.w" [attr.height]="s.h" rx="5" [attr.fill]="s.c"
-                [attr.fill-opacity]="s.p.status === 'sold' ? 0.15 : 0.32" [attr.stroke]="s.on ? '#e3c587' : s.c" [attr.stroke-width]="s.on ? 4 : 1.5" />
-              <text [attr.x]="s.x + s.w / 2" [attr.y]="s.y + s.h / 2 + 5" text-anchor="middle" font-size="15" fill="#efe9dc">{{ s.p.number }}</text>
-              @if (s.p.type === 'ev') { <text [attr.x]="s.x + s.w / 2" [attr.y]="s.y + s.h - 10" text-anchor="middle" font-size="11" fill="#9cc7dc">EV</text> }
+            <g class="spot" [class.on]="s.on" tabindex="0" role="button" [attr.aria-label]="s.p.code + ', ' + (s.p.status | t)" [attr.aria-pressed]="s.on"
+              (click)="selected.set(s.p.code)" (keydown.enter)="selected.set(s.p.code)">
+              <rect [attr.x]="s.x - 2" [attr.y]="s.y" [attr.width]="s.w + 4" [attr.height]="s.h" [attr.fill]="s.fill" stroke="#fff" stroke-width="3" />
+              @if (s.p.status === 'sold') {
+                <g [attr.transform]="s.car" aria-hidden="true">
+                  <rect x="-13" y="-30" width="26" height="60" rx="8" [attr.fill]="s.paint" />
+                  <path d="M-10 -13 Q0 -19 10 -13 L8 -5 H-8Z M-8 16 H8 L9.5 22 Q0 25 -9.5 22Z" fill="#33404a" />
+                  <path d="M-16 -10 h3 M13 -10 h3" [attr.stroke]="s.paint" stroke-width="3" />
+                </g>
+              } @else {
+                <text class="num" [class.w]="s.p.status === 'available'" [attr.x]="s.x + s.w / 2" [attr.y]="s.y + s.h / 2 + 6" text-anchor="middle">{{ s.p.number }}</text>
+              }
+              @if (s.p.type === 'ev') {
+                <path [attr.transform]="'translate(' + (s.x + s.w / 2) + ' ' + (s.y - 9) + ')'" d="M2 -8 L-5 1.5 H0 L-2 8 L5 -1.5 H0Z" fill="#241f2b" />
+              }
             </g>
           }
         </svg>
       </div>
-      <div class="pn">
+      <div class="side" aria-live="polite">
         @if (current(); as p) {
-          <p class="mu" style="margin: 0">{{ 'spot' | t }}</p>
-          <div class="big">{{ p.code }}</div>
-          <p><span class="st {{ p.status }}">{{ p.status | t }}</span> · {{ p.type | t }}</p>
-          <p class="big" style="font-size: 32px">{{ p.price | money }}</p>
+          <h3>{{ 'spot' | t }} {{ p.code }}</h3>
+          <div class="big">{{ p.price | money }}</div>
+          <p>{{ p.type | t }}<br /><span class="st {{ p.status }}">{{ p.status | t }}</span></p>
           @if (p.status === 'available') { <button class="btn" type="button" (click)="request(p.code)">{{ 'addInq' | t }}</button> }
         } @else {
-          <h3>{{ 'spot' | t }}</h3>
-          <p class="mu">{{ 'pick' | t }}</p>
-          <div class="big">{{ freeCount() }} <span class="sm mu">{{ 'of' | t }} {{ store.parking().length }} · {{ 'available' | t }}</span></div>
-          <div class="leg"><span class="st available">{{ 'available' | t }}</span><span class="st reserved">{{ 'reserved' | t }}</span><span class="st sold">{{ 'sold' | t }}</span></div>
+          <h3>{{ 'available' | t }}: {{ freeCount() }} / {{ store.parking().length }}</h3>
+          <p>{{ 'pick' | t }}</p>
         }
       </div>
     </div>
+    <div class="leg">
+      <span class="st available">{{ 'available' | t }}</span><span class="st reserved">{{ 'reserved' | t }}</span>
+      <span class="car"><svg viewBox="-16 -31 32 62" aria-hidden="true"><rect x="-13" y="-30" width="26" height="60" rx="8" fill="#7d8b94" /><path d="M-10 -13 Q0 -19 10 -13 L8 -5 H-8Z M-8 16 H8 L9.5 22 Q0 25 -9.5 22Z" fill="#33404a" /></svg>{{ 'sold' | t }}</span>
+      <span class="car"><svg viewBox="-6 -9 12 18" aria-hidden="true"><path d="M2 -8 L-5 1.5 H0 L-2 8 L5 -1.5 H0Z" fill="#241f2b" /></svg>{{ 'ev' | t }}</span>
+    </div>
   `,
   styles: `
-    .pk { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 16px; align-items: start; margin-top: 18px; }
-    .map { padding: 10px; } svg { display: block; width: 100%; min-width: 640px; }
-    .spot { cursor: pointer; outline: none; } .spot:focus-visible rect { stroke: #e3c587; stroke-width: 4; }
-    @media (max-width: 860px) { .pk { grid-template-columns: 1fr; } }
+    .pk { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 32px; align-items: start; margin-top: 24px; }
+    .scroll svg { display: block; width: 100%; min-width: 680px; }
+    text { fill: var(--ink); } .num { font-size: 17px; font-weight: 700; } .num.w { fill: #fff; }
+    .num:not(.w) { paint-order: stroke; stroke: #f6cf8e; stroke-width: 6px; stroke-linejoin: round; }
+    .spot { cursor: pointer; outline: none; } .spot:hover > rect:first-child { stroke: var(--ink); }
+    .spot.on > rect:first-child, .spot:focus-visible > rect:first-child { stroke: var(--ink); stroke-width: 6; }
+    .car { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; } .car svg { height: 20px; width: 12px; }
+    @media (max-width: 860px) { .pk { grid-template-columns: 1fr; gap: 16px; } }
   `,
 })
 export class ParkingMapComponent {
@@ -69,7 +90,12 @@ export class ParkingMapComponent {
   readonly shapes = computed(() =>
     this.store.parking().map((p) => {
       const [x, y, w, h] = pos(p);
-      return { p, x, y, w, h, c: STATUS_COLOR[p.status], on: p.code === this.selected() };
+      return {
+        p, x, y, w, h, on: p.code === this.selected(),
+        fill: p.status === 'available' ? STATUS_COLOR.available : p.status === 'reserved' ? 'url(#rsv)' : '#c8cccb',
+        paint: PAINT[(p.number * 5) % PAINT.length],
+        car: `translate(${x + w / 2} ${y + h / 2}) rotate(${p.number > 40 ? 90 : p.number % 3 ? 0 : 180})`,
+      };
     }),
   );
 

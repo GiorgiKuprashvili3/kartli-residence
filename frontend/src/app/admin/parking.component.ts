@@ -20,7 +20,7 @@ import { STATUSES } from '../core/util';
               <td>{{ p.code }}</td><td>{{ p.type | t }}</td>
               <td><input type="number" min="0" step="500" [value]="p.price" [disabled]="!auth.isAdmin()" style="width: 120px"
                 (change)="save(p, { price: +$any($event.target).value })" /></td>
-              <td><select style="width: 150px" (change)="save(p, { status: $any($event.target).value })">
+              <td><select style="width: 175px" (change)="save(p, { status: $any($event.target).value })">
                 @for (s of statuses; track s) { <option [value]="s" [selected]="s === p.status">{{ s | t }}</option> }</select></td>
               <td class="sm nw">@if (msg()[p.code]; as m) { <span [class.err]="m === 'saveErr'">{{ m | t }}</span> }</td>
             </tr>

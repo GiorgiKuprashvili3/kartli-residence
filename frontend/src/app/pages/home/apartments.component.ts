@@ -13,7 +13,7 @@ type Sort = 'price' | 'area' | 'floor';
   imports: [TPipe, MoneyPipe, UnitCardComponent],
   template: `
     <h2>{{ 'aptT' | t }}</h2>
-    <p class="mu">{{ 'aptP' | t }}</p>
+    <p>{{ 'aptP' | t }}</p>
     <div class="flt">
       <label>{{ 'fFloor' | t }}
         <select (change)="set(floor, $event)"><option value="">{{ 'all' | t }}</option>
@@ -42,17 +42,18 @@ type Sort = 'price' | 'area' | 'floor';
           (input)="maxPrice.set(+$any($event.target).value)" />
       </label>
     </div>
-    <p class="sm mu">{{ list().length }} {{ 'found' | t }}</p>
-    <div class="cds">
+    <p class="cnt">{{ list().length }} {{ 'found' | t }}</p>
+    <div class="list">
       @for (u of list().slice(0, shown()); track u.code) { <app-unit-card [unit]="u" /> }
-      @empty { <p class="mu">{{ 'none' | t }}</p> }
+      @empty { <p>{{ 'none' | t }}</p> }
     </div>
     @if (list().length > shown()) {
-      <p style="text-align: center; margin-top: 18px"><button class="btn gh" type="button" (click)="shown.set(999)">{{ 'more' | t }} ({{ list().length }})</button></p>
+      <p style="margin: 24px 0 0"><button class="btn gh" type="button" (click)="shown.set(999)">{{ 'more' | t }} ({{ list().length }})</button></p>
     }
   `,
   styles: `
-    .flt { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 12px; margin: 20px 0 4px; }
+    .flt { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 16px; margin: 28px 0 4px; align-items: end; }
+    .cnt { margin: 0; font-weight: 500; } input[type=range] { display: block; }
     @media (max-width: 960px) { .flt { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 520px) { .flt { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   `,

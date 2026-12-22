@@ -15,44 +15,53 @@ const TOP = FLOOR_Y[16][0];
   standalone: true,
   imports: [TPipe],
   template: `
-    <div class="row">
-      <div><h2>{{ 'progT' | t }}</h2><p class="mu">{{ 'progP' | t }}</p></div>
+    <div class="wrap row hd">
+      <div><h2>{{ 'progT' | t }}</h2><p>{{ 'progP' | t }}</p></div>
       <div class="nav">
-        <button class="btn gh" type="button" aria-label="Previous" (click)="scroll(-1)">←</button>
-        <button class="btn gh" type="button" aria-label="Next" (click)="scroll(1)">→</button>
+        <button type="button" aria-label="Previous" (click)="scroll(-1)"><svg viewBox="0 0 24 24"><path d="M15 4 L7 12 L15 20" /></svg></button>
+        <button type="button" aria-label="Next" (click)="scroll(1)"><svg viewBox="0 0 24 24"><path d="M9 4 L17 12 L9 20" /></svg></button>
       </div>
     </div>
-    <div class="pg" #strip>
+    <div class="wrap pg" #strip tabindex="0" role="group" [attr.aria-label]="'progT' | t">
       @for (c of cards(); track c.e.id) {
-        <article class="pc pn">
-          @if (c.photo) {
-            <img [src]="c.photo" alt="" loading="lazy" />
-          } @else {
-            <svg viewBox="0 0 160 150" aria-hidden="true">
-              @for (f of c.floors; track f.n) {
-                <rect x="40" [attr.y]="f.y" width="70" [attr.height]="f.h" [attr.fill]="f.built ? '#c9a45c' : 'none'" fill-opacity=".8"
-                  [attr.stroke]="f.built ? 'none' : '#3a3428'" stroke-dasharray="3 3" />
-              }
-              @if (c.crane) { <path d="M128 145 V4 M72 8 H148 M140 8 V30" stroke="#a69e8c" stroke-width="2" fill="none" /> }
-              <line x1="20" y1="146" x2="150" y2="146" stroke="#3a3428" stroke-width="2" />
-            </svg>
-          }
-          <div class="row"><span class="sm mu">{{ c.date }}</span><b class="pct">{{ c.e.percent }}%</b></div>
-          <div class="bar"><i [style.width.%]="c.e.percent"></i></div>
+        <article>
+          <div class="pic">
+            @if (c.photo) {
+              <img [src]="c.photo" alt="" loading="lazy" />
+            } @else {
+              <svg viewBox="0 0 160 150" aria-hidden="true">
+                @if (c.crane) { <path d="M122 146 V5 M60 9 H150 M122 0 L146 9 M122 0 L70 9 M74 9 V20" stroke="#5f5966" stroke-width="1.5" fill="none" /> }
+                @for (f of c.floors; track f.n) {
+                  @if (f.built) {
+                    <rect x="42" [attr.y]="f.y" width="66" [attr.height]="f.h + 1.5" fill="#e9cf94" />
+                    <path [attr.d]="'M47 ' + (f.y + f.h / 2) + ' H103'" stroke="#8b7a5c" [attr.stroke-width]="f.h * .5" stroke-dasharray="7 2.8" />
+                    <path [attr.d]="'M42 ' + (f.y + f.h + .8) + ' H108'" stroke="#faf1da" stroke-width="1.2" />
+                  } @else {
+                    <rect x="42" [attr.y]="f.y" width="66" [attr.height]="f.h + 1.5" fill="none" stroke="#7f9ca6" stroke-width=".7" stroke-dasharray="2 2.5" />
+                  }
+                }
+              </svg>
+            }
+          </div>
+          <h3>{{ c.date }}</h3>
           <p>{{ c.title }}</p>
+          <p class="pct">{{ c.e.percent }}%</p>
         </article>
       }
     </div>
   `,
   styles: `
-    .nav { display: flex; gap: 8px; }
-    .pg { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin-top: 16px; }
-    .pc { flex: 0 0 230px; scroll-snap-align: start; margin: 0; }
-    svg, img { display: block; width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
-    .pct { color: var(--gd2); }
-    .bar { height: 6px; border-radius: 3px; background: var(--s2); overflow: hidden; margin-top: 8px; }
-    .bar i { display: block; height: 100%; background: var(--gd); }
-    p { margin: 10px 0 0; }
+    :host { display: block; background: var(--sky); padding: clamp(44px, 6vw, 88px) max(5vw, 16px) 0; }
+    .hd { align-items: flex-end; } .hd p { margin: 0; }
+    .nav { display: flex; }
+    .nav button { width: 48px; height: 48px; padding: 12px; border: 0; background: none; cursor: pointer; } .nav button:hover { background: #fff; }
+    .nav path { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+    /* the towers share one ground line; the text sits on the pavement below it */
+    .pg { display: flex; overflow-x: auto; padding-bottom: 32px; margin-top: 28px; background: linear-gradient(var(--sky) 210px, var(--ink) 210px 212px, transparent 212px); }
+    article { flex: 0 0 212px; padding-right: 20px; }
+    .pic { height: 211px; display: flex; align-items: flex-end; } .pic svg { display: block; width: 100%; margin-bottom: -5px; }
+    img { display: block; width: 100%; height: 190px; object-fit: cover; }
+    h3 { font-size: 17px; margin: 14px 0 2px; } article p { margin: 0; font-size: 15px; line-height: 1.4; } .pct { font-variant-numeric: tabular-nums; }
   `,
 })
 export class ProgressStripComponent {
@@ -85,6 +94,6 @@ export class ProgressStripComponent {
   }
 
   scroll(dir: number) {
-    this.strip()?.nativeElement.scrollBy({ left: dir * 244, behavior: 'smooth' });
+    this.strip()?.nativeElement.scrollBy({ left: dir * 424, behavior: 'smooth' });
   }
 }

@@ -29,7 +29,7 @@ import { STATUSES, typeKey } from '../core/util';
               <td>{{ u.code }}</td><td>{{ u.floor }}</td><td class="nw">{{ type(u) | t }}</td><td class="n">{{ u.area }}</td>
               <td><input type="number" min="0" step="1000" [value]="u.price" [disabled]="!auth.isAdmin()" style="width: 130px"
                 (change)="save(u, { price: +$any($event.target).value })" /></td>
-              <td><select style="width: 150px" (change)="save(u, { status: $any($event.target).value })">
+              <td><select style="width: 175px" (change)="save(u, { status: $any($event.target).value })">
                 @for (s of statuses; track s) { <option [value]="s" [selected]="s === u.status">{{ s | t }}</option> }</select></td>
               <td class="sm nw">@if (msg()[u.code]; as m) { <span [class.err]="m === 'saveErr'">{{ m | t }}</span> }</td>
             </tr>

@@ -11,7 +11,7 @@ import { StoreService } from '../core/store.service';
   imports: [ReactiveFormsModule, TPipe, MoneyPipe],
   template: `
     @if (state() === 'sent') {
-      <p class="big" style="font-size: 28px">{{ 'thanks' | t }}</p>
+      <p role="status" class="ok">{{ 'thanks' | t }}</p>
     } @else {
       <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <div class="g2">
@@ -33,7 +33,7 @@ import { StoreService } from '../core/store.service';
             <select (change)="parkingCode.set($any($event.target).value)">
               <option value="" [selected]="!parkingCode()">{{ 'noPark' | t }}</option>
               @for (p of spots(); track p.code) {
-                <option [value]="p.code" [selected]="p.code === parkingCode()">{{ p.code }} · {{ p.type | t }} · {{ p.price | money }}</option>
+                <option [value]="p.code" [selected]="p.code === parkingCode()">{{ p.code }}, {{ p.type | t }}, {{ p.price | money }}</option>
               }
             </select>
           </label>
@@ -45,7 +45,7 @@ import { StoreService } from '../core/store.service';
       </form>
     }
   `,
-  styles: `.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; } .err { display: block; margin-top: 4px; font-size: 13px; }`,
+  styles: `.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; } .err { display: block; margin-top: 4px; font-size: 14px; } .ok { font-size: 21px; font-weight: 500; }`,
 })
 export class LeadFormComponent {
   readonly unitCode = input<string | null>(null);
