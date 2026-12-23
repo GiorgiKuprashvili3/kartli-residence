@@ -1,0 +1,31 @@
+<section class="hero">
+  <div class="wrap hg">
+    <div class="tx">
+      <h1>{{ 'heroT' | t }}</h1>
+      <p class="loc">{{ 'loc' | t }}</p>
+      <p>{{ 'heroP' | t }}</p>
+      @if (kpi().from) { <p class="now">{{ summary() }}</p> }
+      <a class="btn" routerLink="/" fragment="apartments">{{ 'browse' | t }}</a>
+      @if (store.state() === 'error') { <p class="err">{{ 'loadErr' | t }}</p> }
+    </div>
+    <app-building [units]="store.units()" />
+  </div>
+</section>
+<section class="band" id="apartments"><div class="wrap"><app-apartments /></div></section>
+<section class="band flush" id="parking"><div class="wrap"><app-parking-map /></div></section>
+<section class="band flush" id="location"><div class="wrap"><app-location /></div></section>
+<section id="progress"><app-progress-strip /></section>
+<section class="band con" id="contact">
+  <div class="wrap cg">
+    <div>
+      <h2>{{ 'conT' | t }}</h2>
+      <p>{{ 'conP' | t }}</p>
+      <a class="tel" href="tel:+995322000000">+995 32 200 00 00</a>
+      <p>{{ 'office' | t }}<br />{{ 'hours' | t }}</p>
+    </div>
+    <div class="form">
+      <h3>{{ 'req' | t }}</h3>
+      <app-lead-form [showParking]="true" [(parkingCode)]="picked" />
+    </div>
+  </div>
+</section>

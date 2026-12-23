@@ -1,0 +1,15 @@
+<section class="band">
+  <div class="wrap">
+    <div class="row top">
+      <h2>{{ 'admT' | t }}</h2>
+      <div class="row"><span class="mu sm">{{ auth.user()?.name }} ({{ auth.user()?.role }})</span>
+        <button class="btn gh" type="button" (click)="auth.logout()">{{ 'logout' | t }}</button></div>
+    </div>
+    <nav class="tabs">
+      @for (tab of tabs; track tab[0]) {
+        @if (!tab[2] || auth.isAdmin()) { <a class="chip" [routerLink]="tab[0]" routerLinkActive="active">{{ tab[1] | t }}</a> }
+      }
+    </nav>
+    <router-outlet />
+  </div>
+</section>

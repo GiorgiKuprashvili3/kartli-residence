@@ -1,0 +1,20 @@
+<div class="row">
+  <h3 style="margin: 0">{{ 't3d' | t }}</h3>
+  <div class="seg" role="group">
+    <button type="button" [attr.aria-pressed]="mode() === 'orbit'" (click)="mode.set('orbit')">{{ 'doll' | t }}</button>
+    <button type="button" [attr.aria-pressed]="mode() === 'walk'" (click)="mode.set('walk')">{{ 'walk' | t }}</button>
+  </div>
+</div>
+<div class="v3" #host>
+  @if (mode() === 'walk') {
+    <div class="wk">
+      <span></span><button type="button" aria-label="Forward" (pointerdown)="hold('f', true, $event)" (pointerup)="hold('f', false)" (pointerleave)="hold('f', false)"><svg viewBox="0 0 24 24"><path d="M4 15 L12 7 L20 15" /></svg></button><span></span>
+      <button type="button" aria-label="Turn left" (pointerdown)="hold('l', true, $event)" (pointerup)="hold('l', false)" (pointerleave)="hold('l', false)"><svg viewBox="0 0 24 24"><path d="M15 4 L7 12 L15 20" /></svg></button>
+      <button type="button" aria-label="Back" (pointerdown)="hold('b', true, $event)" (pointerup)="hold('b', false)" (pointerleave)="hold('b', false)"><svg viewBox="0 0 24 24"><path d="M4 9 L12 17 L20 9" /></svg></button>
+      <button type="button" aria-label="Turn right" (pointerdown)="hold('r', true, $event)" (pointerup)="hold('r', false)" (pointerleave)="hold('r', false)"><svg viewBox="0 0 24 24"><path d="M9 4 L17 12 L9 20" /></svg></button>
+    </div>
+  }
+  @if (failed()) { <p class="msg mu sm">{{ 'no3d' | t }}</p> }
+</div>
+<p class="sm mu">{{ (mode() === 'walk' ? 'walkHint' : 'orbHint') | t }}</p>
+@if (modelErr()) { <p class="sm err">{{ 'modelErr' | t }}</p> }

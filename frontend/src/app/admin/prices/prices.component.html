@@ -1,0 +1,12 @@
+<form class="pn box" [formGroup]="form" (ngSubmit)="apply()">
+  <div class="g2">
+    <label>{{ 'fromF' | t }}<input type="number" formControlName="fromFloor" min="1" max="16" /></label>
+    <label>{{ 'toF' | t }}<input type="number" formControlName="toFloor" min="1" max="16" /></label>
+  </div>
+  <label>{{ 'pct' | t }}<input type="number" formControlName="percent" step="0.5" /></label>
+  <label class="check"><input type="checkbox" formControlName="includeCommercial" /> {{ 'inclCom' | t }}</label>
+  <p class="sm mu">{{ 'bulkHelp' | t }}</p>
+  <button class="btn" type="submit" [disabled]="form.invalid || busy()">{{ 'applyB' | t }}</button>
+  @if (result() !== null) { <p class="sm">{{ 'applied' | t }} {{ result() }}</p> }
+  @if (error()) { <p class="sm err">{{ 'saveErr' | t }}</p> }
+</form>

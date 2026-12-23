@@ -1,0 +1,34 @@
+@if (state() === 'sent') {
+  <p role="status" class="ok">{{ 'thanks' | t }}</p>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="g2">
+      <label>{{ 'name' | t }}
+        <input formControlName="name" autocomplete="name" />
+        @if (bad('name')) { <span class="err">{{ 'nameErr' | t }}</span> }
+      </label>
+      <label>{{ 'phone' | t }}
+        <input formControlName="phone" type="tel" autocomplete="tel" inputmode="tel" />
+        @if (bad('phone')) { <span class="err">{{ 'phoneErr' | t }}</span> }
+      </label>
+    </div>
+    <label>{{ 'email' | t }}
+      <input formControlName="email" type="email" autocomplete="email" />
+      @if (bad('email')) { <span class="err">{{ 'emailErr' | t }}</span> }
+    </label>
+    @if (showParking()) {
+      <label>{{ 'parkAdd' | t }}
+        <select (change)="parkingCode.set($any($event.target).value)">
+          <option value="" [selected]="!parkingCode()">{{ 'noPark' | t }}</option>
+          @for (p of spots(); track p.code) {
+            <option [value]="p.code" [selected]="p.code === parkingCode()">{{ p.code }}, {{ p.type | t }}, {{ p.price | money }}</option>
+          }
+        </select>
+      </label>
+    }
+    <label>{{ 'msg' | t }}<textarea formControlName="message" rows="3"></textarea></label>
+    <input class="hp" formControlName="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button class="btn" type="submit" [disabled]="state() === 'sending'">{{ (state() === 'sending' ? 'sending' : 'send') | t }}</button>
+    @if (state() === 'error') { <p class="err sm">{{ 'sendErr' | t }}</p> }
+  </form>
+}

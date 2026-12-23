@@ -1,0 +1,6 @@
+.band { padding-top: 28px; }
+.hd { margin-top: 8px; } h1 { margin: 0; font-size: clamp(34px, 4.4vw, 52px); }
+.scroll { margin: 20px 0 32px; } svg { display: block; width: 100%; min-width: 700px; }
+text { font-size: 17px; fill: var(--ink); } .no { font-size: 26px; font-weight: 700; } .pr { font-size: 20px; font-weight: 700; }
+.fu { cursor: pointer; outline: none; } .fu text { paint-order: stroke; stroke: var(--t); stroke-width: 7px; stroke-linejoin: round; }
+.fu:hover .no { text-decoration: underline; } .fu:hover .o, .fu:focus-visible .o { stroke: var(--wine); stroke-width: 7; }

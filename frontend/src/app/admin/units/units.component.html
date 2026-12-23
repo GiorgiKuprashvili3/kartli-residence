@@ -1,0 +1,26 @@
+<div class="g2 filters">
+  <label>{{ 'fFloor' | t }}
+    <select (change)="floor.set($any($event.target).value)"><option value="">{{ 'all' | t }}</option>
+      @for (f of floors; track f) { <option [value]="f">{{ f }}</option> }</select></label>
+  <label>{{ 'fStatus' | t }}
+    <select (change)="status.set($any($event.target).value)"><option value="">{{ 'all' | t }}</option>
+      @for (s of statuses; track s) { <option [value]="s">{{ s | t }}</option> }</select></label>
+</div>
+<p class="sm mu">{{ 'priceNote' | t }} {{ 'salesNote' | t }}</p>
+<div class="scroll">
+  <table>
+    <thead><tr><th>№</th><th>{{ 'floor' | t }}</th><th>{{ 'type' | t }}</th><th class="n">m²</th><th>{{ 'price' | t }}, $</th><th>{{ 'fStatus' | t }}</th><th></th></tr></thead>
+    <tbody>
+      @for (u of list(); track u.code) {
+        <tr>
+          <td>{{ u.code }}</td><td>{{ u.floor }}</td><td class="nw">{{ type(u) | t }}</td><td class="n">{{ u.area }}</td>
+          <td><input type="number" min="0" step="1000" [value]="u.price" [disabled]="!auth.isAdmin()" style="width: 130px"
+            (change)="save(u, { price: +$any($event.target).value })" /></td>
+          <td><select style="width: 175px" (change)="save(u, { status: $any($event.target).value })">
+            @for (s of statuses; track s) { <option [value]="s" [selected]="s === u.status">{{ s | t }}</option> }</select></td>
+          <td class="sm nw">@if (msg()[u.code]; as m) { <span [class.err]="m === 'saveErr'">{{ m | t }}</span> }</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

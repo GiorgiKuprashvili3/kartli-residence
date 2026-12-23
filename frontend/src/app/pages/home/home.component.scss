@@ -1,0 +1,14 @@
+.hero { background: var(--sky); padding-inline: max(5vw, 16px); overflow: clip; }
+.hg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(20px, 3vw, 48px); }
+.tx { position: relative; z-index: 1; padding-top: clamp(32px, 4vw, 56px); }
+.tx p { max-width: 52ch; margin: 0 0 16px; }
+.now { font-size: 21px; font-weight: 500; line-height: 1.4; }
+.tx .loc { font-weight: 500; } .tx .btn { margin-top: 4px; }
+app-building { width: min(100%, 86vh); min-width: 440px; justify-self: end; align-self: end; }
+.flush { padding-top: 0; }
+.con { background: var(--wine); color: #fff; }
+.cg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px clamp(24px, 6vw, 96px); align-items: start; }
+.tel { display: block; width: fit-content; margin: 28px 0 20px; font-size: clamp(26px, 3.2vw, 40px); font-weight: 700; letter-spacing: -.01em; color: #fff; text-decoration: none; white-space: nowrap; }
+.tel:hover { text-decoration: underline; } .tel:focus-visible { outline-color: #fff; }
+.form { background: #fff; color: var(--ink); padding: clamp(20px, 3vw, 36px); }
+@media (max-width: 860px) { .hg, .cg { grid-template-columns: 1fr; } app-building { min-width: 0; width: 100%; margin-top: 8px; } }

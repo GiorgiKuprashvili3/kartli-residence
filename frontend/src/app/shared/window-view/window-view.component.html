@@ -1,0 +1,6 @@
+@if (photo(); as src) {
+  <img [src]="src" [alt]="'viewT' | t" loading="lazy" />
+} @else {
+  <div class="art" [innerHTML]="art()"></div>
+  <p class="sm mu">{{ 'floor' | t }} {{ unit().floor }}, {{ (unit().side === 'S' ? 'south' : 'north') | t }}. {{ 'viewNote' | t }}</p>
+}

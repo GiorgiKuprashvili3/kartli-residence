@@ -1,0 +1,8 @@
+.pk { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 32px; align-items: start; margin-top: 24px; }
+.scroll svg { display: block; width: 100%; min-width: 680px; }
+text { fill: var(--ink); } .num { font-size: 17px; font-weight: 700; } .num.w { fill: #fff; }
+.num:not(.w) { paint-order: stroke; stroke: #f6cf8e; stroke-width: 6px; stroke-linejoin: round; }
+.spot { cursor: pointer; outline: none; } .spot:hover > rect:first-child { stroke: var(--ink); }
+.spot.on > rect:first-child, .spot:focus-visible > rect:first-child { stroke: var(--ink); stroke-width: 6; }
+.car { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; } .car svg { height: 20px; width: 12px; }
+@media (max-width: 860px) { .pk { grid-template-columns: 1fr; gap: 16px; } }
