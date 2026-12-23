@@ -15,7 +15,7 @@ export class AdminProgressComponent {
   private readonly api = inject(ApiService);
   readonly entries = signal<ProgressEntry[]>([]);
   readonly busy = signal(false);
-  private file: File | null = null;
+  readonly error = signal<string | null>(null);
   readonly form = inject(FormBuilder).nonNullable.group({
     month: ['', Validators.required],
     floorsBuilt: [0, [Validators.required, Validators.min(0), Validators.max(16)]],
@@ -29,26 +29,24 @@ export class AdminProgressComponent {
   }
 
   load() {
-    this.api.progress().subscribe((e) => this.entries.set([...e].reverse()));
+    this.api.progress().subscribe({ next: (e) => this.entries.set([...e].reverse()), error: () => this.error.set('offline') });
   }
 
-  pick(e: Event) {
-    this.file = (e.target as HTMLInputElement).files?.[0] ?? null;
-  }
-
-  add() {
-    const v = this.form.getRawValue();
+  add(photo: HTMLInputElement) {
+    const v = this.form.getRawValue(), file = photo.files?.[0];
+    const fail = (key: string) => () => { this.busy.set(false); this.error.set(key); };
+    this.error.set(null);
     this.busy.set(true);
     const save = (photoUrl: string | null) =>
       this.api.addProgress({ ...v, month: `${v.month}-01`, photoUrl }).subscribe({
-        next: () => { this.busy.set(false); this.form.reset(); this.file = null; this.load(); },
-        error: () => this.busy.set(false),
+        next: () => { this.busy.set(false); this.form.reset(); photo.value = ''; this.load(); },
+        error: fail('saveErr'),
       });
-    if (this.file) this.api.uploadImage(this.file).subscribe({ next: (r) => save(r.url), error: () => this.busy.set(false) });
+    if (file) this.api.uploadImage(file).subscribe({ next: (r) => save(r.url), error: fail('uploadErr') });
     else save(null);
   }
 
   remove(e: ProgressEntry) {
-    this.api.deleteProgress(e.id).subscribe(() => this.load());
+    this.api.deleteProgress(e.id).subscribe({ next: () => { this.error.set(null); this.load(); }, error: () => this.error.set('saveErr') });
   }
 }

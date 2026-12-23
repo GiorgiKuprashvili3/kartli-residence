@@ -30,10 +30,25 @@ export class AdminUnitsComponent {
 
   type(u: Unit) { return typeKey(u); }
 
-  save(u: Unit, body: { status?: Status; price?: number }) {
+  savePrice(u: Unit, input: HTMLInputElement) {
+    const price = input.valueAsNumber;
+    if (!(price > 0)) {
+      input.value = String(u.price);
+      this.flash(u.code, 'priceErr');
+      return;
+    }
+    this.save(u, { price }, () => (input.value = String(u.price)));
+  }
+
+  saveStatus(u: Unit, select: HTMLSelectElement) {
+    this.save(u, { status: select.value as Status }, () => (select.value = u.status));
+  }
+
+  /** `undo` puts the old value back in the field when the server refuses the new one. */
+  private save(u: Unit, body: { status?: Status; price?: number }, undo: () => void) {
     this.api.updateUnit(u.code, body).subscribe({
       next: (r) => { this.store.patchUnit({ code: r.code, status: r.status, price: r.price }); this.flash(u.code, 'saved'); },
-      error: () => this.flash(u.code, 'saveErr'),
+      error: () => { undo(); this.flash(u.code, 'saveErr'); },
     });
   }
 

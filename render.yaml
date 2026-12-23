@@ -29,6 +29,9 @@ services:
         generateValue: true
       - key: CORS_ORIGIN
         value: https://kartli.kupra.dev,https://giorgikuprashvili3.github.io
+      # Render sits behind Cloudflare, which always puts the visitor's address here
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
       - key: ADMIN_EMAIL
         value: admin@kartli.ge
       - key: ADMIN_PASSWORD

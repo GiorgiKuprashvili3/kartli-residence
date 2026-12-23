@@ -12,6 +12,8 @@
       }
     </tbody>
   </table>
+} @else if (failed()) {
+  <p class="err" role="alert">{{ 'offline' | t }}</p>
 } @else {
   <p class="mu">{{ 'noLog' | t }}</p>
 }

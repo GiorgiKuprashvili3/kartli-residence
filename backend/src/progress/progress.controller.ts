@@ -6,12 +6,16 @@ import { ProgressEntry } from './progress-entry.entity';
 import { CreateProgressDto } from './dto/progress.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { Roles } from '../auth/roles.decorator';
+import { FilesService } from '../files/files.service';
 import { Role } from '../common/enums';
 
 @ApiTags('progress')
 @Controller('progress')
 export class ProgressController {
-  constructor(@InjectRepository(ProgressEntry) private readonly repo: Repository<ProgressEntry>) {}
+  constructor(
+    @InjectRepository(ProgressEntry) private readonly repo: Repository<ProgressEntry>,
+    private readonly files: FilesService,
+  ) {}
 
   @Get()
   findAll() {
@@ -31,8 +35,10 @@ export class ProgressController {
   @Roles(Role.Admin)
   @ApiBearerAuth()
   async remove(@Param('id', ParseIntPipe) id: number) {
-    const r = await this.repo.delete(id);
-    if (!r.affected) throw new NotFoundException();
+    const entry = await this.repo.findOneBy({ id });
+    if (!entry) throw new NotFoundException();
+    await this.repo.delete(id);
+    await this.files.remove(entry.photoUrl);
     return { ok: true };
   }
 }

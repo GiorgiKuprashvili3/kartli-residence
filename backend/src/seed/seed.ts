@@ -14,6 +14,7 @@ import { ParkingSpot } from '../parking/parking-spot.entity';
 import { Lead } from '../leads/lead.entity';
 import { HistoryEntry } from '../history/history.entity';
 import { ProgressEntry } from '../progress/progress-entry.entity';
+import { StoredFile } from '../files/stored-file.entity';
 import { User } from '../users/user.entity';
 import { ParkingType, Role, UnitStatus } from '../common/enums';
 import { floorPlan, LAYOUTS, PARKING, pricePerM2, PROGRESS } from './building-data';
@@ -31,7 +32,7 @@ async function main() {
   const ds = new DataSource({
     type: 'postgres',
     url: process.env.DATABASE_URL,
-    entities: [LayoutType, Unit, ParkingSpot, Lead, HistoryEntry, ProgressEntry, User],
+    entities: [LayoutType, Unit, ParkingSpot, Lead, HistoryEntry, ProgressEntry, StoredFile, User],
   });
   await ds.initialize();
   await ds.synchronize(reset);

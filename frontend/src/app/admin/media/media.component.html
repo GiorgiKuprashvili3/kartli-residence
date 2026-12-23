@@ -1,3 +1,4 @@
+@if (error(); as e) { <p class="err" role="alert">{{ e | t }}</p> }
 <h3>{{ 'model' | t }}</h3>
 <p class="sm mu">{{ 'glbHelp' | t }}</p>
 <div class="scroll">
@@ -18,7 +19,6 @@
     </tbody>
   </table>
 </div>
-@if (error()) { <p class="err sm">{{ error() }}</p> }
 
 <h3 style="margin-top: 32px">{{ 'viewPhotos' | t }}</h3>
 <div class="g2 box">
