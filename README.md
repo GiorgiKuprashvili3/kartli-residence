@@ -128,21 +128,23 @@ If you use Draco, add the decoder to the viewer: `DRACOLoader` from
 
 ## Deploy
 
-### Vercel + Render (current setup)
+### Vercel + Render + Neon (current setup)
 
 - **Frontend** → Vercel (project root `frontend/`, settings in `frontend/vercel.json`), deployed to
   https://kartli.kupra.dev on every push to `main`.
 - The previous address, https://giorgikuprashvili3.github.io/kartli-residence/, redirects there
   (`deploy/github-pages/`, published by `.github/workflows/pages.yml`).
 - `CORS_ORIGIN` on Render lists the addresses that may call the API. Add any new site address there.
-- **Backend + PostgreSQL** → Render, described in `render.yaml`.
+- **Backend** → Render, described in `render.yaml`.
   Render dashboard → **New → Blueprint** → choose this repo → **Apply**.
+- **PostgreSQL** → [Neon](https://console.neon.tech) free plan. Its connection string is `DATABASE_URL` on Render.
   Admin password: Render → `kartli-residence-api` → Environment → `ADMIN_PASSWORD`. Change it there and
   save; on the next start the seed resets the admin password to that value.
 - The frontend calls `apiUrl` from `frontend/src/environments/environment.ts`. If Render gives the
   service a different URL, change it there and push.
-- Free-tier limits: the API sleeps after 15 min idle (first request ~1 min), and the free database
-  (1 GB, uploaded files included) expires after 30 days.
+- Free-tier limits: the API sleeps after 15 min idle (first request ~1 min). The Neon database doesn't
+  expire. It holds 1 GB, uploaded files included, and pauses until the next month if it passes 100 compute
+  hours or 5 GB of traffic.
 
 ### Own server
 
