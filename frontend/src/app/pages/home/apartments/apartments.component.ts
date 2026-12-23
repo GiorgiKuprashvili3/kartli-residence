@@ -9,7 +9,6 @@ type Sort = 'price' | 'area' | 'floor';
 
 @Component({
   selector: 'app-apartments',
-  standalone: true,
   imports: [TPipe, MoneyPipe, UnitCardComponent],
   templateUrl: './apartments.component.html',
   styleUrl: './apartments.component.scss',

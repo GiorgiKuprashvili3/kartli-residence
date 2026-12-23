@@ -8,7 +8,6 @@ import { STATUSES } from '../../core/util';
 
 @Component({
   selector: 'app-admin-parking',
-  standalone: true,
   imports: [TPipe],
   templateUrl: './parking.component.html',
 })

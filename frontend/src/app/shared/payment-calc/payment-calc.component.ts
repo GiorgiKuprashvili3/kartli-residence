@@ -4,7 +4,6 @@ import { StoreService } from '../../core/store.service';
 
 @Component({
   selector: 'app-payment-calc',
-  standalone: true,
   imports: [TPipe, MoneyPipe],
   templateUrl: './payment-calc.component.html',
   styleUrl: './payment-calc.component.scss',

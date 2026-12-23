@@ -5,7 +5,6 @@ import { TPipe } from '../../core/pipes';
 
 @Component({
   selector: 'app-admin-shell',
-  standalone: true,
   imports: [RouterOutlet, RouterLink, RouterLinkActive, TPipe],
   templateUrl: './shell.component.html',
   styleUrl: './shell.component.scss',

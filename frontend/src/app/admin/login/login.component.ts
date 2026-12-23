@@ -7,7 +7,6 @@ import { TPipe } from '../../core/pipes';
 
 @Component({
   selector: 'app-login',
-  standalone: true,
   imports: [ReactiveFormsModule, TPipe],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',

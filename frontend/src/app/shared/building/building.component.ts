@@ -16,7 +16,6 @@ const X0 = 104, X1 = 344, TOP = FLOOR_Y[16][0];
  */
 @Component({
   selector: 'app-building',
-  standalone: true,
   imports: [TPipe, MoneyPipe],
   templateUrl: './building.component.html',
   styleUrl: './building.component.scss',

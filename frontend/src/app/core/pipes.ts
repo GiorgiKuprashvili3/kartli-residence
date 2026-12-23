@@ -3,7 +3,7 @@ import { I18nService } from './i18n.service';
 import { money } from './util';
 
 /** {{ 'key' | t }} — re-evaluates when the language changes. */
-@Pipe({ name: 't', standalone: true, pure: false })
+@Pipe({ name: 't', pure: false })
 export class TPipe implements PipeTransform {
   private readonly i18n = inject(I18nService);
   transform(key: string): string {
@@ -11,7 +11,7 @@ export class TPipe implements PipeTransform {
   }
 }
 
-@Pipe({ name: 'money', standalone: true })
+@Pipe({ name: 'money' })
 export class MoneyPipe implements PipeTransform {
   transform(n: number | null | undefined): string {
     return n == null ? '—' : money(n);

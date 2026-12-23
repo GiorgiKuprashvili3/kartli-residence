@@ -13,7 +13,6 @@ import { ProgressStripComponent } from './progress-strip/progress-strip.componen
 
 @Component({
   selector: 'app-home',
-  standalone: true,
   imports: [
     RouterLink, TPipe, BuildingComponent, LeadFormComponent,
     ApartmentsComponent, ParkingMapComponent, LocationComponent, ProgressStripComponent,

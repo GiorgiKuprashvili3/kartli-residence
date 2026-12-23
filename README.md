@@ -11,7 +11,7 @@ The sales team manages everything from an admin panel.
 
 | Part | Stack |
 |---|---|
-| `frontend/` | Angular 18 (standalone components, signals), Three.js, Georgian + English |
+| `frontend/` | Angular 22 (standalone components, signals), Three.js, Georgian + English |
 | `backend/` | NestJS 10, TypeORM, PostgreSQL, JWT auth with roles, Swagger, Server-Sent Events |
 
 > Names, prices, places, phone numbers and the construction timeline are sample data.
@@ -19,7 +19,7 @@ The sales team manages everything from an admin panel.
 
 ## Run it locally
 
-Requirements: Node.js 20+, Docker (or your own PostgreSQL 14+).
+Requirements: Node.js 22.22.3+ or 24.15+, Docker (or your own PostgreSQL 14+).
 
 ```bash
 # 1. database

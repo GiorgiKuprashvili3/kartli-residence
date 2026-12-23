@@ -7,7 +7,6 @@ import { StoreService } from '../../core/store.service';
 
 @Component({
   selector: 'app-lead-form',
-  standalone: true,
   imports: [ReactiveFormsModule, TPipe, MoneyPipe],
   templateUrl: './lead-form.component.html',
   styleUrl: './lead-form.component.scss',

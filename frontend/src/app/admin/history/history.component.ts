@@ -8,7 +8,6 @@ import { TPipe } from '../../core/pipes';
 
 @Component({
   selector: 'app-admin-history',
-  standalone: true,
   imports: [TPipe, DatePipe],
   templateUrl: './history.component.html',
 })

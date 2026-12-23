@@ -6,7 +6,6 @@ import { TPipe } from '../../core/pipes';
 
 @Component({
   selector: 'app-admin-progress',
-  standalone: true,
   imports: [ReactiveFormsModule, TPipe],
   templateUrl: './progress.component.html',
   styleUrl: './progress.component.scss',

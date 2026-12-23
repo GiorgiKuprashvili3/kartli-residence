@@ -15,7 +15,6 @@ const pos = (p: ParkingSpot): [number, number, number, number] =>
 
 @Component({
   selector: 'app-parking-map',
-  standalone: true,
   imports: [TPipe, MoneyPipe],
   templateUrl: './parking-map.component.html',
   styleUrl: './parking-map.component.scss',

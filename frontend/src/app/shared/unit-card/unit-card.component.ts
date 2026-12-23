@@ -7,7 +7,6 @@ import { rooms, typeKey } from '../../core/util';
 /** One line of the price list, with a small drawing of the unit's real plan. */
 @Component({
   selector: 'app-unit-card',
-  standalone: true,
   imports: [RouterLink, TPipe, MoneyPipe],
   templateUrl: './unit-card.component.html',
   styleUrl: './unit-card.component.scss',

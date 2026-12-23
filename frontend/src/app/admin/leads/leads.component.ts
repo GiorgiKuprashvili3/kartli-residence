@@ -7,7 +7,6 @@ import { MoneyPipe, TPipe } from '../../core/pipes';
 
 @Component({
   selector: 'app-admin-leads',
-  standalone: true,
   imports: [TPipe, MoneyPipe, DatePipe],
   templateUrl: './leads.component.html',
   styleUrl: './leads.component.scss',

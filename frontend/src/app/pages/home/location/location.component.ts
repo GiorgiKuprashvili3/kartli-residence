@@ -20,7 +20,6 @@ const COLOR: Record<Cat, string> = { schools: '#2a5d9c', metro: '#c2432f', shops
 
 @Component({
   selector: 'app-location',
-  standalone: true,
   imports: [TPipe],
   templateUrl: './location.component.html',
   styleUrl: './location.component.scss',
