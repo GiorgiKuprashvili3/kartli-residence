@@ -1,0 +1,9 @@
+<section class="band">
+  <form class="pn box" [formGroup]="form" (ngSubmit)="submit()">
+    <h2>{{ 'admT' | t }}</h2>
+    <label>{{ 'emailL' | t }}<input formControlName="email" type="email" autocomplete="username" /></label>
+    <label>{{ 'pass' | t }}<input formControlName="password" type="password" autocomplete="current-password" /></label>
+    @if (error()) { <p class="err sm">{{ 'wrong' | t }}</p> }
+    <button class="btn" type="submit" [disabled]="busy()">{{ 'login' | t }}</button>
+  </form>
+</section>

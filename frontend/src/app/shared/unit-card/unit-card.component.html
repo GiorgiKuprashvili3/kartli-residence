@@ -1,0 +1,14 @@
+@let u = unit();
+<a class="ln" [class.sold]="u.status === 'sold'" [routerLink]="['/unit', u.code]">
+  <svg [attr.viewBox]="'-.3 -.3 ' + (u.layout.width + .6) + ' ' + (u.layout.depthTop + u.layout.depthBottom + .6)" aria-hidden="true">
+    @for (r of plan(); track $index) { <rect [attr.x]="r.x" [attr.y]="r.y" [attr.width]="r.w" [attr.height]="r.d" /> }
+    <rect class="o" x="0" y="0" [attr.width]="u.layout.width" [attr.height]="u.layout.depthTop + u.layout.depthBottom" />
+  </svg>
+  <b class="no">№ {{ u.code }}</b>
+  <span class="ty">{{ type() | t }}</span>
+  <span class="fl">{{ 'floor' | t }} {{ u.floor }}</span>
+  <span class="sd">{{ (u.side === 'S' ? 'south' : 'north') | t }}</span>
+  <span class="ar">{{ u.area }} m²</span>
+  <b class="pr">{{ u.price | money }}</b>
+  <span class="st {{ u.status }}">{{ u.status | t }}</span>
+</a>

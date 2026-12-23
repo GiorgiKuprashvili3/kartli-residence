@@ -1,0 +1,20 @@
+<header class="hd">
+  <div class="wrap bar">
+    <a class="logo" routerLink="/">Kartli Residence</a>
+    <nav class="nav">
+      <a routerLink="/" fragment="apartments">{{ 'nApt' | t }}</a>
+      <a routerLink="/" fragment="parking">{{ 'nPark' | t }}</a>
+      <a routerLink="/" fragment="location">{{ 'nLoc' | t }}</a>
+      <a routerLink="/" fragment="progress">{{ 'nProg' | t }}</a>
+      <a routerLink="/" fragment="contact">{{ 'nCon' | t }}</a>
+    </nav>
+    <div class="lng">
+      <button type="button" lang="ka" (click)="i18n.set('ka')" [attr.aria-pressed]="i18n.lang() === 'ka'">ქარ</button>
+      <button type="button" lang="en" (click)="i18n.set('en')" [attr.aria-pressed]="i18n.lang() === 'en'">EN</button>
+    </div>
+  </div>
+</header>
+<main><router-outlet /></main>
+<footer class="ft sm">
+  <div class="wrap row"><span>{{ 'foot' | t }}</span><a routerLink="/admin">{{ 'nAdm' | t }}</a></div>
+</footer>

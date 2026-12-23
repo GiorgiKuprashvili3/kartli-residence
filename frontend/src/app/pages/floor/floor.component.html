@@ -1,0 +1,40 @@
+<section class="band">
+  <div class="wrap">
+    <a routerLink="/">{{ 'back' | t }}</a>
+    <div class="row hd">
+      <h1>{{ 'floor' | t }} {{ num() }}@if (num() <= 2) {<span>, {{ 'com' | t }}</span>}</h1>
+      <nav class="row">
+        @if (num() > 1) { <a class="btn gh" [routerLink]="['/floor', num() - 1]">{{ 'floor' | t }} {{ num() - 1 }}</a> }
+        @if (num() < 16) { <a class="btn gh" [routerLink]="['/floor', num() + 1]">{{ 'floor' | t }} {{ num() + 1 }}</a> }
+      </nav>
+    </div>
+    <div class="leg">
+      <span class="st available">{{ 'available' | t }}: {{ count('available') }}</span>
+      <span class="st reserved">{{ 'reserved' | t }}: {{ count('reserved') }}</span>
+      <span class="st sold">{{ 'sold' | t }}: {{ count('sold') }}</span>
+    </div>
+    <div class="scroll">
+      <svg viewBox="0 0 1000 510" role="group" [attr.aria-label]="('floor' | t) + ' ' + num()">
+        <text x="500" y="20" text-anchor="middle">{{ 'south' | t }}</text>
+        <rect x="8" y="34" width="984" height="442" fill="#fff" stroke="#241f2b" stroke-width="7" />
+        <text x="500" y="260" text-anchor="middle">{{ 'corr' | t }}</text>
+        @for (b of boxes(); track b.u.code) {
+          <g class="fu" tabindex="0" role="link" [attr.aria-label]="'№ ' + b.u.code + ', ' + (b.u.status | t)" (click)="open(b.u)" (keydown.enter)="open(b.u)" [style.--t]="b.tint">
+            <rect class="a" [attr.x]="b.x" [attr.y]="b.y" [attr.width]="b.w" [attr.height]="b.h" [attr.fill]="b.tint" />
+            @for (r of b.rooms; track $index) {
+              <rect [attr.x]="r.x" [attr.y]="r.y" [attr.width]="r.w" [attr.height]="r.h" fill="none" stroke="#241f2b" stroke-opacity=".2" stroke-width="2" />
+            }
+            @for (w of b.windows; track $index) { <rect [attr.x]="w[0]" [attr.y]="b.y === 38 ? 31 : 473" [attr.width]="w[1]" height="6" fill="#cfe3ea" stroke="#241f2b" /> }
+            <rect class="o" [attr.x]="b.x" [attr.y]="b.y" [attr.width]="b.w" [attr.height]="b.h" fill="none" stroke="#241f2b" stroke-width="4" />
+            <text class="no" [attr.x]="b.x + 16" [attr.y]="b.ty">№ {{ b.u.code }}</text>
+            <text [attr.x]="b.x + 16" [attr.y]="b.ty + 26">{{ b.type | t }}</text>
+            <text [attr.x]="b.x + 16" [attr.y]="b.ty + 48">{{ b.u.area }} m²</text>
+            <text class="pr" [attr.x]="b.x + 16" [attr.y]="b.ty + 74">{{ b.u.status === 'sold' ? ('sold' | t) : (b.u.price | money) }}</text>
+          </g>
+        }
+        <text x="500" y="502" text-anchor="middle">{{ 'north' | t }}</text>
+      </svg>
+    </div>
+    <div class="list">@for (u of units(); track u.code) { <app-unit-card [unit]="u" /> }</div>
+  </div>
+</section>

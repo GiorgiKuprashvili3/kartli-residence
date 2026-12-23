@@ -1,0 +1,38 @@
+<h2>{{ 'aptT' | t }}</h2>
+<p>{{ 'aptP' | t }}</p>
+<div class="flt">
+  <label>{{ 'fFloor' | t }}
+    <select (change)="set(floor, $event)"><option value="">{{ 'all' | t }}</option>
+      @for (f of floorList; track f) { <option [value]="f" [selected]="floor() === '' + f">{{ f }}</option> }</select>
+  </label>
+  <label>{{ 'fType' | t }}
+    <select (change)="set(cat, $event)"><option value="">{{ 'all' | t }}</option>
+      @for (c of categories; track c) { <option [value]="c" [selected]="cat() === c">{{ catKey[c] | t }}</option> }</select>
+  </label>
+  <label>{{ 'fStatus' | t }}
+    <select (change)="set(status, $event)"><option value="">{{ 'all' | t }}</option>
+      @for (s of statuses; track s) { <option [value]="s" [selected]="status() === s">{{ s | t }}</option> }</select>
+  </label>
+  <label>{{ 'fSide' | t }}
+    <select (change)="set(side, $event)"><option value="">{{ 'all' | t }}</option>
+      <option value="S" [selected]="side() === 'S'">{{ 'south' | t }}</option><option value="N" [selected]="side() === 'N'">{{ 'north' | t }}</option></select>
+  </label>
+  <label>{{ 'fSort' | t }}
+    <select (change)="set(sort, $event)">
+      <option value="price" [selected]="sort() === 'price'">{{ 'sPrice' | t }}</option>
+      <option value="area" [selected]="sort() === 'area'">{{ 'sArea' | t }}</option>
+      <option value="floor" [selected]="sort() === 'floor'">{{ 'sFloor' | t }}</option></select>
+  </label>
+  <label>{{ 'fMax' | t }}: {{ maxValue() | money }}
+    <input type="range" [min]="range().min" [max]="range().max" step="5000" [value]="maxValue()"
+      (input)="maxPrice.set(+$any($event.target).value)" />
+  </label>
+</div>
+<p class="cnt">{{ list().length }} {{ 'found' | t }}</p>
+<div class="list">
+  @for (u of list().slice(0, shown()); track u.code) { <app-unit-card [unit]="u" /> }
+  @empty { <p>{{ 'none' | t }}</p> }
+</div>
+@if (list().length > shown()) {
+  <p style="margin: 24px 0 0"><button class="btn gh" type="button" (click)="shown.set(999)">{{ 'more' | t }} ({{ list().length }})</button></p>
+}

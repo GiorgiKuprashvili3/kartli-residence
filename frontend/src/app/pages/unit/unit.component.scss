@@ -1,0 +1,7 @@
+.band { padding-top: 28px; }
+.hd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; margin: 8px 0 28px; } h1 { margin: 0; font-size: clamp(32px, 4.4vw, 52px); }
+.uv { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px clamp(24px, 5vw, 72px); }
+dl { margin: 0 0 40px; border-top: 1px solid var(--ink); }
+dl div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--ln); } dd { margin: 0; text-align: right; }
+.calc { display: block; }
+@media (max-width: 900px) { .uv { grid-template-columns: 1fr; } }

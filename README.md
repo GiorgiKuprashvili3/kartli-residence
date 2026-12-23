@@ -116,13 +116,13 @@ from the room list. For a realistic tour, model each layout in Blender and uploa
 
 If you use Draco, add the decoder to the viewer: `DRACOLoader` from
 `three/examples/jsm/loaders/DRACOLoader.js`, `loader.setDRACOLoader(draco)` in
-`frontend/src/app/shared/viewer3d.component.ts`.
+`frontend/src/app/shared/viewer3d/viewer3d.component.ts`.
 
 ## What to replace before launch
 
-- Developer name, address, phone, hours: `frontend/src/app/core/i18n.dict.ts`, `pages/home/home.component.ts`
+- Developer name, address, phone, hours: `frontend/src/app/core/i18n.dict.ts`, `pages/home/home.component.html`
 - Real layouts and floor plan: `backend/src/seed/building-data.ts`, then `npm run seed:reset` (deletes data!)
-- Places on the location map: `frontend/src/app/pages/home/location.component.ts`
+- Places on the location map: `frontend/src/app/pages/home/location/location.component.ts`
 - Progress entries: delete the sample ones in Admin → Progress
 - `JWT_SECRET`, admin password, SMTP settings in `backend/.env`
 

@@ -1,0 +1,19 @@
+<form class="pn box" [formGroup]="form" (ngSubmit)="add()">
+  <div class="g2">
+    <label>{{ 'month' | t }}<input type="month" formControlName="month" /></label>
+    <label>{{ 'floorsBuilt' | t }}<input type="number" min="0" max="16" formControlName="floorsBuilt" /></label>
+    <label>{{ 'percent' | t }}<input type="number" min="0" max="100" formControlName="percent" /></label>
+    <label>{{ 'photo' | t }}<input type="file" accept="image/jpeg,image/png,image/webp" (change)="pick($event)" /></label>
+  </div>
+  <label>{{ 'titleKa' | t }}<input formControlName="titleKa" /></label>
+  <label>{{ 'titleEn' | t }}<input formControlName="titleEn" /></label>
+  <button class="btn" type="submit" [disabled]="form.invalid || busy()">{{ 'add' | t }}</button>
+</form>
+<table>
+  <tbody>
+    @for (e of entries(); track e.id) {
+      <tr><td class="nw">{{ e.month.slice(0, 7) }}</td><td class="n">{{ e.percent }}%</td><td>{{ e.titleKa }}<br /><span class="mu sm">{{ e.titleEn }}</span></td>
+        <td><button class="btn gh" type="button" (click)="remove(e)">{{ 'remove' | t }}</button></td></tr>
+    }
+  </tbody>
+</table>

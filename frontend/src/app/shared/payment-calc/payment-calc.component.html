@@ -1,0 +1,26 @@
+<h3>{{ 'calc' | t }}</h3>
+<label>{{ 'down' | t }}: {{ down() }}%
+  <input type="range" min="10" max="100" step="5" [value]="down()" (input)="down.set(+$any($event.target).value)" />
+</label>
+<div class="g2">
+  <label>{{ 'months' | t }}
+    <select [value]="months()" (change)="months.set(+$any($event.target).value)">
+      <option value="0">{{ 'cash' | t }}</option>
+      @for (m of monthOptions; track m) { <option [value]="m" [selected]="m === months()">{{ m }} {{ 'mo' | t }}</option> }
+    </select>
+  </label>
+  <label>{{ 'parkAdd' | t }}
+    <select (change)="parkingCode.set($any($event.target).value)">
+      <option value="" [selected]="!parkingCode()">{{ 'noPark' | t }}</option>
+      @for (p of spots(); track p.code) {
+        <option [value]="p.code" [selected]="p.code === parkingCode()">{{ p.code }}, {{ p.type | t }}, {{ p.price | money }}</option>
+      }
+    </select>
+  </label>
+</div>
+@let r = result();
+<div class="res">
+  <div><span>{{ 'total' | t }}</span><b>{{ r.total | money }}</b></div>
+  <div><span>{{ 'down' | t }}</span><b>{{ r.down | money }}</b></div>
+  <div class="mo"><span>{{ (r.full ? 'cash' : 'monthly') | t }}</span><b>{{ r.full ? '—' : (r.monthly | money) }}</b></div>
+</div>

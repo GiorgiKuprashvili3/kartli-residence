@@ -1,0 +1,4 @@
+.res { border-top: 1px solid var(--ink); font-variant-numeric: tabular-nums; }
+.res div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--ln); }
+.res b { white-space: nowrap; font-weight: 500; }
+.mo span { font-weight: 500; } .mo b { font-size: 26px; font-weight: 700; letter-spacing: -.01em; }

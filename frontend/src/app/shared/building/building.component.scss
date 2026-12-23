@@ -1,0 +1,7 @@
+:host { display: block; }
+svg { width: 100%; height: auto; display: block; overflow: visible; }
+text { font-size: 13px; fill: var(--ink); }
+.no { font-size: 13px; font-variant-numeric: tabular-nums; } .on .no { font-weight: 700; }
+.tag text { paint-order: stroke; stroke: var(--sky); stroke-width: 4px; stroke-linejoin: round; } .tag .t1 { font-size: 17px; font-weight: 700; }
+.fl { fill: transparent; cursor: pointer; outline: none; }
+.fl:hover, .fl:focus-visible { stroke: var(--ink); stroke-width: 2; }

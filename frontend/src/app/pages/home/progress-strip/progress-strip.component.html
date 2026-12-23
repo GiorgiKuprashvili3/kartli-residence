@@ -1,0 +1,34 @@
+<div class="wrap row hd">
+  <div><h2>{{ 'progT' | t }}</h2><p>{{ 'progP' | t }}</p></div>
+  <div class="nav">
+    <button type="button" aria-label="Previous" (click)="scroll(-1)"><svg viewBox="0 0 24 24"><path d="M15 4 L7 12 L15 20" /></svg></button>
+    <button type="button" aria-label="Next" (click)="scroll(1)"><svg viewBox="0 0 24 24"><path d="M9 4 L17 12 L9 20" /></svg></button>
+  </div>
+</div>
+<div class="wrap pg" #strip tabindex="0" role="group" [attr.aria-label]="'progT' | t">
+  @for (c of cards(); track c.e.id) {
+    <article>
+      <div class="pic">
+        @if (c.photo) {
+          <img [src]="c.photo" alt="" loading="lazy" />
+        } @else {
+          <svg viewBox="0 0 160 150" aria-hidden="true">
+            @if (c.crane) { <path d="M122 146 V5 M60 9 H150 M122 0 L146 9 M122 0 L70 9 M74 9 V20" stroke="#5f5966" stroke-width="1.5" fill="none" /> }
+            @for (f of c.floors; track f.n) {
+              @if (f.built) {
+                <rect x="42" [attr.y]="f.y" width="66" [attr.height]="f.h + 1.5" fill="#e9cf94" />
+                <path [attr.d]="'M47 ' + (f.y + f.h / 2) + ' H103'" stroke="#8b7a5c" [attr.stroke-width]="f.h * .5" stroke-dasharray="7 2.8" />
+                <path [attr.d]="'M42 ' + (f.y + f.h + .8) + ' H108'" stroke="#faf1da" stroke-width="1.2" />
+              } @else {
+                <rect x="42" [attr.y]="f.y" width="66" [attr.height]="f.h + 1.5" fill="none" stroke="#7f9ca6" stroke-width=".7" stroke-dasharray="2 2.5" />
+              }
+            }
+          </svg>
+        }
+      </div>
+      <h3>{{ c.date }}</h3>
+      <p>{{ c.title }}</p>
+      <p class="pct">{{ c.e.percent }}%</p>
+    </article>
+  }
+</div>

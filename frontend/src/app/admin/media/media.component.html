@@ -1,0 +1,37 @@
+<h3>{{ 'model' | t }}</h3>
+<p class="sm mu">{{ 'glbHelp' | t }}</p>
+<div class="scroll">
+  <table>
+    <thead><tr><th>{{ 'layout' | t }}</th><th>{{ 'type' | t }}</th><th class="n">m²</th><th>{{ 'model' | t }}</th><th></th></tr></thead>
+    <tbody>
+      @for (l of layouts(); track l.code) {
+        <tr>
+          <td><b>{{ l.code }}</b></td><td>{{ l.kind }}, {{ l.bedrooms }}</td><td class="n">{{ l.width * (l.depthTop + l.depthBottom) }}</td>
+          <td>@if (l.modelUrl) { <a [href]="url(l.modelUrl)" target="_blank" rel="noopener">.glb</a> } @else { <span class="mu">{{ 'noModel' | t }}</span> }</td>
+          <td class="nw">
+            <label class="btn gh file">{{ (busy() === l.code ? 'uploading' : 'uploadGlb') | t }}
+              <input type="file" accept=".glb,model/gltf-binary" (change)="uploadModel(l, $event)" /></label>
+            @if (l.modelUrl) { <button class="btn gh" type="button" (click)="removeModel(l)">{{ 'remove' | t }}</button> }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+@if (error()) { <p class="err sm">{{ error() }}</p> }
+
+<h3 style="margin-top: 32px">{{ 'viewPhotos' | t }}</h3>
+<div class="g2 box">
+  <label>{{ 'unit' | t }}
+    <select (change)="unitCode.set($any($event.target).value)">
+      @for (u of units(); track u.code) { <option [value]="u.code" [selected]="u.code === unitCode()">№ {{ u.code }}, {{ (u.side === 'S' ? 'south' : 'north') | t }}</option> }
+    </select>
+  </label>
+  <label>{{ 'uploadPhoto' | t }}<input type="file" accept="image/jpeg,image/png,image/webp" (change)="uploadView($event)" /></label>
+</div>
+@if (selected(); as u) {
+  @if (u.viewPhotoUrl) {
+    <img class="prev" [src]="url(u.viewPhotoUrl)" alt="" />
+    <button class="btn gh" type="button" (click)="removeView(u.code)">{{ 'remove' | t }}</button>
+  }
+}

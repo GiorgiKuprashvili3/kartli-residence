@@ -1,0 +1,26 @@
+@let g = geo();
+<div class="scroll">
+  <svg [attr.viewBox]="g.viewBox" [style.min-width.px]="g.minW" role="img" [attr.aria-label]="'plan2d' | t">
+    @if (g.bal; as b) {
+      <rect [attr.x]="b.x" [attr.y]="-g.bd" [attr.width]="b.w" [attr.height]="g.bd" fill="#f3f1ec" stroke="#241f2b" stroke-width="1.5" />
+      <text [attr.x]="b.x + b.w / 2" [attr.y]="-g.bd / 2 + 5" text-anchor="middle" font-size="13">{{ 'bal' | t }} {{ layout().balcony }} m²</text>
+    }
+    @for (r of g.rooms; track $index) {
+      <rect [attr.x]="r.x" [attr.y]="r.y" [attr.width]="r.w" [attr.height]="r.h" [attr.fill]="r.fill" stroke="#241f2b" stroke-width="4" />
+      <text [attr.x]="r.x + r.w / 2" [attr.y]="r.y + r.h / 2 - 2" text-anchor="middle" [attr.font-size]="r.fs" font-weight="500">{{ 'r_' + r.k | t }}</text>
+      <text [attr.x]="r.x + r.w / 2" [attr.y]="r.y + r.h / 2 + 16" text-anchor="middle" font-size="12.5">{{ r.area }} m²</text>
+    }
+    <rect x="0" y="0" [attr.width]="g.W" [attr.height]="g.D" fill="none" stroke="#241f2b" stroke-width="9" />
+    @for (w of g.windows; track $index) {
+      <rect [attr.x]="w[0]" y="-4.5" [attr.width]="w[1]" height="9" fill="#fff" stroke="#241f2b" />
+      <path [attr.d]="'M' + w[0] + ' 0 h' + w[1]" stroke="#241f2b" />
+    }
+    @if (g.door; as d) {
+      <rect [attr.x]="d - 16" [attr.y]="g.D - 5" width="32" height="10" fill="#fff" />
+      <path [attr.d]="'M' + (d - 16) + ' ' + g.D + ' V' + (g.D - 32) + ' A32 32 0 0 1 ' + (d + 16) + ' ' + g.D" fill="none" stroke="#241f2b" stroke-width="1.5" />
+    }
+    <path [attr.d]="'M0 ' + (g.D + 20) + ' H' + g.W + ' M-4 ' + (g.D + 24) + ' l8 -8 M' + (g.W - 4) + ' ' + (g.D + 24) + ' l8 -8 M-20 0 V' + g.D + ' M-24 4 l8 -8 M-24 ' + (g.D + 4) + ' l8 -8'" fill="none" stroke="#5f5966" />
+    <text class="dim" [attr.x]="g.W / 2" [attr.y]="g.D + 25" text-anchor="middle" font-size="13">{{ layout().width }} m</text>
+    <text class="dim" text-anchor="middle" font-size="13" [attr.transform]="'translate(-15 ' + g.D / 2 + ') rotate(-90)'">{{ layout().depthTop + layout().depthBottom }} m</text>
+  </svg>
+</div>
