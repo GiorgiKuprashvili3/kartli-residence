@@ -6,7 +6,6 @@ import { TPipe } from './core/pipes';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
   imports: [RouterOutlet, RouterLink, TPipe],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',

@@ -10,7 +10,6 @@ import { fileUrl } from '../../core/util';
 /** Upload 3D models per layout and window-view photos per unit. */
 @Component({
   selector: 'app-admin-media',
-  standalone: true,
   imports: [TPipe],
   templateUrl: './media.component.html',
   styleUrl: './media.component.scss',

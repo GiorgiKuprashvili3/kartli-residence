@@ -10,7 +10,6 @@ const FILL: Partial<Record<RoomKind, string>> = { bath: '#dcebf0', wc: '#dcebf0'
 /** Floor plan drawn from the layout's room list (top edge = facade with windows). */
 @Component({
   selector: 'app-plan2d',
-  standalone: true,
   imports: [TPipe],
   templateUrl: './plan2d.component.html',
   styleUrl: './plan2d.component.scss',

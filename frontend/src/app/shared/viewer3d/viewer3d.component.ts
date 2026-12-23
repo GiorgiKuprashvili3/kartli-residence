@@ -21,7 +21,6 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
  */
 @Component({
   selector: 'app-viewer3d',
-  standalone: true,
   imports: [TPipe],
   templateUrl: './viewer3d.component.html',
   styleUrl: './viewer3d.component.scss',

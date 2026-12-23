@@ -11,7 +11,6 @@ import { LeadFormComponent } from '../../shared/lead-form/lead-form.component';
 
 @Component({
   selector: 'app-unit',
-  standalone: true,
   imports: [RouterLink, TPipe, MoneyPipe, Plan2dComponent, Viewer3dComponent, WindowViewComponent, PaymentCalcComponent, LeadFormComponent],
   templateUrl: './unit.component.html',
   styleUrl: './unit.component.scss',

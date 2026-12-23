@@ -15,7 +15,6 @@ const UNIT_H = 196;
 
 @Component({
   selector: 'app-floor',
-  standalone: true,
   imports: [RouterLink, TPipe, MoneyPipe, UnitCardComponent],
   templateUrl: './floor.component.html',
   styleUrl: './floor.component.scss',

@@ -8,7 +8,6 @@ import { STATUSES, typeKey } from '../../core/util';
 
 @Component({
   selector: 'app-admin-units',
-  standalone: true,
   imports: [TPipe],
   templateUrl: './units.component.html',
   styleUrl: './units.component.scss',

@@ -12,7 +12,6 @@ const TOP = FLOOR_Y[16][0];
 
 @Component({
   selector: 'app-progress-strip',
-  standalone: true,
   imports: [TPipe],
   templateUrl: './progress-strip.component.html',
   styleUrl: './progress-strip.component.scss',

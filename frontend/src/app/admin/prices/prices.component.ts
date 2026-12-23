@@ -6,7 +6,6 @@ import { StoreService } from '../../core/store.service';
 
 @Component({
   selector: 'app-admin-prices',
-  standalone: true,
   imports: [ReactiveFormsModule, TPipe],
   templateUrl: './prices.component.html',
   styleUrl: './prices.component.scss',

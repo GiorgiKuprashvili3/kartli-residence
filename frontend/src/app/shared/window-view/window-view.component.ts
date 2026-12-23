@@ -7,7 +7,6 @@ import { fileUrl, rng } from '../../core/util';
 /** Real photo when uploaded, otherwise an illustration that depends on floor height and side. */
 @Component({
   selector: 'app-window-view',
-  standalone: true,
   imports: [TPipe],
   templateUrl: './window-view.component.html',
   styleUrl: './window-view.component.scss',
