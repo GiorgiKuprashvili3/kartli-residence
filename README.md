@@ -132,8 +132,8 @@ If you use Draco, add the decoder to the viewer: `DRACOLoader` from
 
 - **Frontend** → Vercel (project root `frontend/`, settings in `frontend/vercel.json`), deployed to
   https://kartli.kupra.dev on every push to `main`.
-- The previous address, https://giorgikuprashvili3.github.io/kartli-residence/, is still built by
-  `.github/workflows/pages.yml`.
+- The previous address, https://giorgikuprashvili3.github.io/kartli-residence/, redirects there
+  (`deploy/github-pages/`, published by `.github/workflows/pages.yml`).
 - `CORS_ORIGIN` on Render lists the addresses that may call the API. Add any new site address there.
 - **Backend + PostgreSQL** → Render, described in `render.yaml`.
   Render dashboard → **New → Blueprint** → choose this repo → **Apply**.
