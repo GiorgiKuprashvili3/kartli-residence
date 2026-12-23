@@ -8,7 +8,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { CurrentUser, Roles } from '../auth/roles.decorator';
 import { Role } from '../common/enums';
 import { JwtUser } from '../common/jwt-user';
-import { diskTo, glbFilter, imageFilter, IMAGE_LIMIT, MODEL_LIMIT } from '../common/upload';
+import { glbFilter, imageFilter, IMAGE_LIMIT, inMemory, MODEL_LIMIT } from '../common/upload';
 
 @ApiTags('layouts')
 @Controller('layouts')
@@ -31,10 +31,10 @@ export class LayoutsController {
   @Roles(Role.Admin)
   @ApiBearerAuth()
   @ApiConsumes('multipart/form-data')
-  @UseInterceptors(FileInterceptor('file', { storage: diskTo('models'), fileFilter: glbFilter, limits: { fileSize: MODEL_LIMIT } }))
+  @UseInterceptors(FileInterceptor('file', { storage: inMemory, fileFilter: glbFilter, limits: { fileSize: MODEL_LIMIT } }))
   uploadModel(@Param('code') code: string, @UploadedFile() file: Express.Multer.File | undefined, @CurrentUser() user: JwtUser) {
     if (!file) throw new BadRequestException('Send a .glb file up to 30 MB in the "file" field');
-    return this.layouts.setFile(code, 'modelUrl', `/uploads/models/${file.filename}`, user);
+    return this.layouts.setFile(code, 'modelUrl', file, user);
   }
 
   @Delete(':code/model')
@@ -51,9 +51,9 @@ export class LayoutsController {
   @Roles(Role.Admin)
   @ApiBearerAuth()
   @ApiConsumes('multipart/form-data')
-  @UseInterceptors(FileInterceptor('file', { storage: diskTo('plans'), fileFilter: imageFilter, limits: { fileSize: IMAGE_LIMIT } }))
+  @UseInterceptors(FileInterceptor('file', { storage: inMemory, fileFilter: imageFilter, limits: { fileSize: IMAGE_LIMIT } }))
   uploadPlan(@Param('code') code: string, @UploadedFile() file: Express.Multer.File | undefined, @CurrentUser() user: JwtUser) {
     if (!file) throw new BadRequestException('Send a jpg, png or webp image in the "file" field');
-    return this.layouts.setFile(code, 'planImageUrl', `/uploads/plans/${file.filename}`, user);
+    return this.layouts.setFile(code, 'planImageUrl', file, user);
   }
 }

@@ -6,6 +6,7 @@
   </div>
   <button class="btn gh" type="button" (click)="download()">{{ 'csv' | t }}</button>
 </div>
+@if (error(); as e) { <p class="err" role="alert">{{ e | t }}</p> }
 @if (leads().length) {
   <table class="stack">
     <thead><tr><th>{{ 'date' | t }}</th><th>{{ 'name' | t }}</th><th>{{ 'phone' | t }}</th><th>{{ 'emailL' | t }}</th>
@@ -21,7 +22,7 @@
           <td [attr.data-l]="'nPark' | t">{{ l.parking?.code }}</td>
           <td [attr.data-l]="'msg' | t">{{ l.message }}</td>
           <td [attr.data-l]="'fStatus' | t">
-            <select (change)="update(l, { status: $any($event.target).value })">
+            <select (change)="saveStatus(l, $any($event.target))">
               @for (s of statuses; track s[0]) { <option [value]="s[0]" [selected]="s[0] === l.status">{{ s[1] | t }}</option> }
             </select>
           </td>
@@ -30,6 +31,6 @@
       }
     </tbody>
   </table>
-} @else {
+} @else if (!error()) {
   <p class="mu">{{ 'noLeads' | t }}</p>
 }

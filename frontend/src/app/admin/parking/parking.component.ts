@@ -19,10 +19,25 @@ export class AdminParkingComponent {
   readonly statuses = STATUSES;
   readonly msg = signal<Record<string, string>>({});
 
-  save(p: ParkingSpot, body: { status?: Status; price?: number }) {
+  savePrice(p: ParkingSpot, input: HTMLInputElement) {
+    const price = input.valueAsNumber;
+    if (!(price > 0)) {
+      input.value = String(p.price);
+      this.flash(p.code, 'priceErr');
+      return;
+    }
+    this.save(p, { price }, () => (input.value = String(p.price)));
+  }
+
+  saveStatus(p: ParkingSpot, select: HTMLSelectElement) {
+    this.save(p, { status: select.value as Status }, () => (select.value = p.status));
+  }
+
+  /** `undo` puts the old value back in the field when the server refuses the new one. */
+  private save(p: ParkingSpot, body: { status?: Status; price?: number }, undo: () => void) {
     this.api.updateParking(p.code, body).subscribe({
       next: (r) => { this.store.patchParking(r); this.flash(p.code, 'saved'); },
-      error: () => this.flash(p.code, 'saveErr'),
+      error: () => { undo(); this.flash(p.code, 'saveErr'); },
     });
   }
 

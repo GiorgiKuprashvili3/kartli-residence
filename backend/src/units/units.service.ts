@@ -6,6 +6,7 @@ import { BulkPriceDto, QueryUnitsDto, UpdateUnitDto } from './dto/units.dto';
 import { LayoutKind, Role, UnitStatus } from '../common/enums';
 import { JwtUser } from '../common/jwt-user';
 import { HistoryService } from '../history/history.service';
+import { FilesService } from '../files/files.service';
 import { EventsService } from '../events/events.service';
 
 export interface FloorSummary {
@@ -21,6 +22,7 @@ export class UnitsService {
     @InjectRepository(Unit) private readonly repo: Repository<Unit>,
     private readonly history: HistoryService,
     private readonly events: EventsService,
+    private readonly files: FilesService,
   ) {}
 
   findAll(q: QueryUnitsDto) {
@@ -83,11 +85,14 @@ export class UnitsService {
     return saved;
   }
 
-  async setViewPhoto(code: string, url: string | null, user: JwtUser) {
+  async setViewPhoto(code: string, file: Express.Multer.File | null, user: JwtUser) {
     const u = await this.findOne(code);
-    await this.history.log('unit', code, 'viewPhoto', u.viewPhotoUrl, url, user);
-    u.viewPhotoUrl = url;
-    return this.repo.save(u);
+    const old = u.viewPhotoUrl;
+    u.viewPhotoUrl = file ? await this.files.save('views', file) : null;
+    await this.history.log('unit', code, 'viewPhoto', old, u.viewPhotoUrl, user);
+    const saved = await this.repo.save(u);
+    await this.files.remove(old);
+    return saved;
   }
 
   async bulkPrice(dto: BulkPriceDto, user: JwtUser) {

@@ -1,12 +1,13 @@
-<form class="pn box" [formGroup]="form" (ngSubmit)="add()">
+<form class="pn box" [formGroup]="form" (ngSubmit)="add(photo)">
   <div class="g2">
     <label>{{ 'month' | t }}<input type="month" formControlName="month" /></label>
     <label>{{ 'floorsBuilt' | t }}<input type="number" min="0" max="16" formControlName="floorsBuilt" /></label>
     <label>{{ 'percent' | t }}<input type="number" min="0" max="100" formControlName="percent" /></label>
-    <label>{{ 'photo' | t }}<input type="file" accept="image/jpeg,image/png,image/webp" (change)="pick($event)" /></label>
+    <label>{{ 'photo' | t }}<input type="file" accept="image/jpeg,image/png,image/webp" #photo /></label>
   </div>
   <label>{{ 'titleKa' | t }}<input formControlName="titleKa" /></label>
   <label>{{ 'titleEn' | t }}<input formControlName="titleEn" /></label>
+  @if (error(); as e) { <p class="err" role="alert">{{ e | t }}</p> }
   <button class="btn" type="submit" [disabled]="form.invalid || busy()">{{ 'add' | t }}</button>
 </form>
 <table>

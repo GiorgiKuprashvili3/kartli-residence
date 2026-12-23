@@ -67,7 +67,7 @@ Admin panel: http://localhost:4200/admin, log in with `ADMIN_EMAIL` / `ADMIN_PAS
 **Backend**
 - Validation on every input, rate limiting on the request form and login, honeypot against bots
 - New-request email to the sales team (SMTP settings in `.env`; without them leads are logged)
-- File uploads stored in `backend/uploads/` and served at `/uploads/...`
+- Uploaded photos and 3D models are stored in the database and served at `/uploads/...`
 
 ## API
 
@@ -141,8 +141,8 @@ If you use Draco, add the decoder to the viewer: `DRACOLoader` from
   save; on the next start the seed resets the admin password to that value.
 - The frontend calls `apiUrl` from `frontend/src/environments/environment.ts`. If Render gives the
   service a different URL, change it there and push.
-- Free-tier limits: the API sleeps after 15 min idle (first request ~1 min), the free database
-  expires after 30 days, and uploaded files are lost on each redeploy.
+- Free-tier limits: the API sleeps after 15 min idle (first request ~1 min), and the free database
+  (1 GB, uploaded files included) expires after 30 days.
 
 ### Own server
 
@@ -154,6 +154,7 @@ cd backend && npm run build && NODE_ENV=production node dist/main
 - Put both behind one domain; see `deploy/nginx.conf` (note the SSE block for `/api/events`).
 - Production frontend calls the API on the same domain (`src/environments/environment.ts`).
 - Set `DB_SYNC=false` in production and use TypeORM migrations for schema changes.
-- Back up the database and `backend/uploads/`.
+- Behind `deploy/nginx.conf`, set `CLIENT_IP_HEADER=x-real-ip` so request limits count per visitor.
+- Back up the database; uploaded files are in it.
 - For SEO, add server-side rendering with `ng add @angular/ssr`. The 3D viewer and
   live updates only run in the browser, so wrap them in `afterNextRender` when you do.

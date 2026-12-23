@@ -3,7 +3,7 @@
     <h2>{{ 'admT' | t }}</h2>
     <label>{{ 'emailL' | t }}<input formControlName="email" type="email" autocomplete="username" /></label>
     <label>{{ 'pass' | t }}<input formControlName="password" type="password" autocomplete="current-password" /></label>
-    @if (error()) { <p class="err sm">{{ 'wrong' | t }}</p> }
-    <button class="btn" type="submit" [disabled]="busy()">{{ 'login' | t }}</button>
+    @if (error(); as e) { <p class="err sm">{{ e | t }}</p> }
+    <button class="btn" type="submit" [disabled]="busy()">{{ (busy() ? 'loading' : 'login') | t }}</button>
   </form>
 </section>

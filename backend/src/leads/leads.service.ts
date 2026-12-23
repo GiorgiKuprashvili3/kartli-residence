@@ -51,10 +51,13 @@ export class LeadsService {
     return this.repo.save(lead);
   }
 
-  /** CSV with a BOM so Excel shows Georgian text correctly. */
+  /**
+   * CSV with a BOM so Excel shows Georgian text correctly. Visitors write some of these fields, so text that
+   * Excel would run as a formula gets a leading apostrophe.
+   */
   async csv() {
     const rows = await this.findAll();
-    const cell = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const cell = (v: unknown) => `"${String(v ?? '').replace(/^(?=\s*[=+\-@])/, "'").replace(/"/g, '""')}"`;
     const lines = [
       ['Date', 'Name', 'Phone', 'Email', 'Unit', 'Unit price', 'Parking', 'Message', 'Status', 'Notes'],
       ...rows.map((l) => [

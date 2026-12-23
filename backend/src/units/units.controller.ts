@@ -9,7 +9,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { CurrentUser, Roles } from '../auth/roles.decorator';
 import { Role } from '../common/enums';
 import { JwtUser } from '../common/jwt-user';
-import { diskTo, imageFilter, IMAGE_LIMIT } from '../common/upload';
+import { imageFilter, IMAGE_LIMIT, inMemory } from '../common/upload';
 
 @ApiTags('units')
 @Controller()
@@ -55,10 +55,10 @@ export class UnitsController {
   @Roles(Role.Admin)
   @ApiBearerAuth()
   @ApiConsumes('multipart/form-data')
-  @UseInterceptors(FileInterceptor('file', { storage: diskTo('views'), fileFilter: imageFilter, limits: { fileSize: IMAGE_LIMIT } }))
+  @UseInterceptors(FileInterceptor('file', { storage: inMemory, fileFilter: imageFilter, limits: { fileSize: IMAGE_LIMIT } }))
   uploadView(@Param('code') code: string, @UploadedFile() file: Express.Multer.File | undefined, @CurrentUser() user: JwtUser) {
     if (!file) throw new BadRequestException('Send a jpg, png or webp image in the "file" field');
-    return this.units.setViewPhoto(code, `/uploads/views/${file.filename}`, user);
+    return this.units.setViewPhoto(code, file, user);
   }
 
   @Delete('units/:code/view-photo')

@@ -15,7 +15,7 @@ export class QueryUnitsDto {
 export class UpdateUnitDto {
   @IsOptional() @IsEnum(UnitStatus) status?: UnitStatus;
   /** Admins only. */
-  @IsOptional() @IsInt() @Min(0) price?: number;
+  @IsOptional() @IsInt() @Min(1) price?: number;
 }
 
 export class BulkPriceDto {
