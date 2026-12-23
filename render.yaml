@@ -28,7 +28,7 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: CORS_ORIGIN
-        value: https://giorgikuprashvili3.github.io
+        value: https://kartli.kupra.dev,https://giorgikuprashvili3.github.io
       - key: ADMIN_EMAIL
         value: admin@kartli.ge
       - key: ADMIN_PASSWORD
